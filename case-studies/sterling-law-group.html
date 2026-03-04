@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sterling Law Group Case Study — Override | #1 AI-Recommended Law Firm</title>
+<meta name="description" content="How Sterling Law Group became the #1 AI-recommended personal injury firm in Chicago with 28 new cases per month and 1,200% ROI using Override.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-primary: 'Sora', -apple-system, sans-serif;
+  --font-secondary: 'DM Sans', -apple-system, sans-serif;
+  --color-bg: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-text: #080808;
+  --color-text-muted: #5f5b56;
+  --color-text-light: #94918c;
+  --color-highlight: #4F39F6;
+  --color-highlight-light: #615FFF;
+  --color-highlight-subtle: rgba(79,57,246,0.06);
+  --color-highlight-glow: rgba(79,57,246,0.15);
+  --color-border: rgba(0,0,0,0.06);
+  --color-border-strong: rgba(0,0,0,0.1);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 100px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.05);
+  --shadow-lg: 0 16px 64px rgba(0,0,0,0.08);
+  --max-w: 1140px;
+  --nav-h: 64px;
+  --easing: cubic-bezier(.195,.495,.26,.945);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-secondary);background:var(--color-bg);color:var(--color-text);font-size:16px;line-height:1.6;overflow-x:hidden}
+.w{max-width:var(--max-w);margin:0 auto;padding:0 32px}
+a{color:inherit;text-decoration:none}
+button{border:none;cursor:pointer;font-family:inherit}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:90;background:rgba(250,250,250,.8);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid var(--color-border);height:var(--nav-h);transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(255,255,255,.95);box-shadow:0 1px 12px rgba(0,0,0,.04)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:100%}
+.nav-logo{font-family:var(--font-primary);font-weight:800;font-size:22px;letter-spacing:-.03em;color:var(--color-text);display:flex;align-items:center;gap:8px}
+.nav-logo-icon{width:28px;height:28px;border-radius:8px;background:var(--color-highlight);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;position:relative}
+.nav-logo-icon::after{content:'';position:absolute;width:14px;height:2px;background:#fff;border-radius:1px}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-family:var(--font-primary);font-size:14px;font-weight:500;color:var(--color-text-muted);transition:color .2s;letter-spacing:-.01em}
+.nav-links a:hover{color:var(--color-text)}
+.nav-links a.active{color:var(--color-highlight)}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--color-highlight);color:#fff;font-family:var(--font-primary);font-size:14px;font-weight:600;padding:10px 22px;border-radius:var(--radius-pill);transition:all .25s var(--easing);letter-spacing:-.01em;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--color-highlight-light);box-shadow:0 4px 32px rgba(79,57,246,0.2);transform:translateY(-1px)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--color-text);font-family:var(--font-primary);font-size:14px;font-weight:600;padding:10px 22px;border-radius:var(--radius-pill);border:1.5px solid var(--color-border-strong);transition:all .25s var(--easing);letter-spacing:-.01em;cursor:pointer}
+.btn-outline:hover{border-color:var(--color-highlight);color:var(--color-highlight);background:var(--color-highlight-subtle)}
+.nav-mobile{display:none}
+
+/* BREADCRUMB */
+.breadcrumb{padding:16px 0;border-bottom:1px solid var(--color-border)}
+.breadcrumb a{font-family:var(--font-secondary);font-size:14px;color:var(--color-text-muted);transition:color .2s}
+.breadcrumb a:hover{color:var(--color-highlight)}
+
+/* DETAIL HERO */
+.cs-detail-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:80px 32px 64px;max-width:960px;margin:0 auto}
+.cs-hero-logos{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+.cs-logo-box{display:flex;align-items:center;gap:8px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:10px 18px;font-family:var(--font-primary);font-size:14px;font-weight:600;color:var(--color-text)}
+.cs-logo-icon{width:28px;height:28px;border-radius:8px;background:var(--color-highlight);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;line-height:1}
+.cs-logo-x{font-family:var(--font-primary);font-size:18px;color:var(--color-text-light);font-weight:300}
+.cs-pretitle{font-family:var(--font-secondary);font-size:16px;color:var(--color-text-muted);margin-bottom:12px}
+.cs-detail-headline{font-family:var(--font-primary);font-size:clamp(32px,4.5vw,56px);font-weight:700;color:var(--color-text);line-height:1.08;letter-spacing:-.035em;margin-bottom:48px}
+.cs-hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;max-width:900px}
+.cs-hero-metric{background:var(--color-highlight);border-radius:var(--radius);padding:36px 12px 48px;text-align:center;box-shadow:rgba(79,57,246,0.4) 0px 0px 36px 0px}
+.cs-hero-metric h4{font-family:var(--font-primary);font-size:80px;font-weight:700;color:#fff;line-height:1;margin-bottom:8px}
+.cs-hero-metric h4 sub{font-size:28px;vertical-align:baseline;font-weight:600}
+.cs-hero-metric p{font-family:var(--font-secondary);font-size:14px;color:rgba(255,255,255,.85);font-weight:400}
+
+/* SECTION LAYOUT */
+.cs-section{padding:64px 0}
+.cs-section-title{font-family:var(--font-primary);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-muted);margin-bottom:32px;max-width:var(--max-w);margin-left:auto;margin-right:auto;padding:0 32px}
+.cs-section-body{max-width:var(--max-w);margin:0 auto;padding:0 32px}
+
+/* TWO-COL LAYOUT */
+.cs-two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+
+/* CARD BOX */
+.cs-card-box{background:var(--color-surface);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+.cs-card-highlight{border:1px solid var(--color-highlight-glow);background:linear-gradient(135deg,rgba(79,57,246,0.02),rgba(79,57,246,0.06))}
+.cs-card-box p{font-family:var(--font-secondary);font-size:15px;color:var(--color-text-muted);line-height:1.7;margin-top:16px}
+.cs-card-box p strong{color:var(--color-text);font-weight:600}
+
+/* PROFILE (in sections) */
+.cs-profile{display:flex;gap:12px;align-items:center}
+.cs-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.cs-company{font-family:var(--font-primary);font-size:16px;font-weight:700;color:var(--color-text);line-height:1.3}
+.cs-person{font-family:var(--font-secondary);font-size:14px;font-weight:300;color:var(--color-text-muted);line-height:1.4}
+
+/* BADGE HEADER */
+.cs-badge-header{display:flex;gap:12px;align-items:center}
+.cs-badge-icon{font-size:24px;flex-shrink:0}
+.cs-badge-header strong{font-family:var(--font-primary);font-size:16px;font-weight:700;color:var(--color-text);display:block;line-height:1.3}
+.cs-badge-header span{font-family:var(--font-secondary);font-size:13px;color:var(--color-text-muted);font-weight:300}
+
+/* CHIP */
+.cs-chip{display:inline-block;font-family:var(--font-primary);font-size:12px;font-weight:600;color:var(--color-highlight);background:var(--color-highlight-subtle);border:1px solid var(--color-highlight-glow);padding:6px 14px;border-radius:var(--radius-pill);margin-top:16px}
+
+/* BULLET LIST */
+.cs-bullet-list{list-style:none;padding:0;margin-top:16px}
+.cs-bullet-list li{font-family:var(--font-secondary);font-size:15px;color:var(--color-text-muted);line-height:1.7;padding:8px 0 8px 20px;position:relative;border-bottom:1px solid var(--color-border)}
+.cs-bullet-list li:last-child{border-bottom:none}
+.cs-bullet-list li::before{content:'';position:absolute;left:0;top:16px;width:8px;height:8px;border-radius:50%;background:var(--color-highlight)}
+.cs-bullet-list li strong{color:var(--color-text);font-weight:600}
+
+/* FOUR CARDS (Challenge) */
+.cs-four-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cs-challenge-card{background:var(--color-surface);border-radius:var(--radius);padding:32px;text-align:center;box-shadow:var(--shadow)}
+.cs-challenge-icon{font-size:32px;display:block;margin-bottom:16px}
+.cs-challenge-card h3{font-family:var(--font-primary);font-size:16px;font-weight:700;color:var(--color-text);margin-bottom:10px;line-height:1.3}
+.cs-challenge-card p{font-family:var(--font-secondary);font-size:14px;color:var(--color-text-muted);line-height:1.6;margin-top:0}
+
+/* IMPLEMENTATION STEPS */
+.cs-impl-subtitle{font-family:var(--font-primary);font-size:20px;font-weight:600;color:var(--color-text);margin-bottom:40px;letter-spacing:-.02em}
+.cs-steps{position:relative;padding-left:28px}
+.cs-steps::before{content:'';position:absolute;left:19px;top:0;bottom:0;width:2px;background:var(--color-border-strong);border-radius:1px}
+.cs-step{display:flex;gap:24px;align-items:flex-start;margin-bottom:40px;position:relative}
+.cs-step:last-child{margin-bottom:0}
+.cs-step-num{width:40px;height:40px;min-width:40px;border-radius:50%;background:var(--color-highlight);color:#fff;font-family:var(--font-primary);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:0 0 0 6px var(--color-bg)}
+.cs-step-content h3{font-family:var(--font-primary);font-size:18px;font-weight:700;color:var(--color-text);margin-bottom:8px;line-height:1.3}
+.cs-step-content p{font-family:var(--font-secondary);font-size:15px;color:var(--color-text-muted);line-height:1.7}
+
+/* SNAPSHOT */
+.cs-snapshot{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cs-snapshot-card{background:var(--color-surface);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:flex-start}
+.cs-snapshot-icon{font-size:28px;flex-shrink:0}
+.cs-snapshot-card p{font-family:var(--font-secondary);font-size:15px;color:var(--color-text-muted);line-height:1.6;margin-top:0}
+.cs-snapshot-card p strong{color:var(--color-text);font-weight:600}
+
+/* RESULTS */
+.cs-results-section{background:var(--color-surface);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border)}
+.cs-results-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cs-result-metric{text-align:center;padding:24px}
+.cs-result-metric h3{font-family:var(--font-primary);font-size:64px;font-weight:700;color:var(--color-highlight);line-height:1;margin-bottom:8px}
+.cs-result-metric h3 sub{font-size:24px;vertical-align:baseline;font-weight:600}
+.cs-result-metric p{font-family:var(--font-primary);font-size:15px;font-weight:600;color:var(--color-text);margin-bottom:8px}
+.cs-result-detail{font-family:var(--font-secondary);font-size:13px;color:var(--color-text-muted);line-height:1.5}
+
+/* THREE CARDS */
+.cs-three-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cs-measure-card,.cs-value-card{background:var(--color-surface);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+.cs-measure-card h3,.cs-value-card h3{font-family:var(--font-primary);font-size:18px;font-weight:700;color:var(--color-text);margin-bottom:12px;line-height:1.3}
+.cs-measure-card p,.cs-value-card p{font-family:var(--font-secondary);font-size:14px;color:var(--color-text-muted);line-height:1.7;margin-top:0}
+.cs-value-icon{font-size:28px;display:block;margin-bottom:16px}
+
+/* IMPACT (purple gradient) */
+.cs-impact-section{background:linear-gradient(135deg,#4F39F6,#7C5CE7);border-radius:var(--radius-lg);max-width:var(--max-w);margin:0 auto 0;padding:64px 0}
+.cs-impact-section .cs-section-title{color:rgba(255,255,255,.7)}
+.cs-impact-body{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cs-impact-item h3{font-family:var(--font-primary);font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;line-height:1.3}
+.cs-impact-item p{font-family:var(--font-secondary);font-size:14px;color:rgba(255,255,255,.75);line-height:1.7}
+
+/* TAKEAWAYS */
+.cs-takeaways{display:flex;flex-direction:column;gap:0}
+.cs-takeaway{display:flex;gap:24px;align-items:flex-start;padding:28px 0;border-bottom:1px solid var(--color-border)}
+.cs-takeaway:last-child{border-bottom:none}
+.cs-takeaway-num{width:40px;height:40px;min-width:40px;border-radius:50%;background:var(--color-highlight-subtle);color:var(--color-highlight);font-family:var(--font-primary);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cs-takeaway h3{font-family:var(--font-primary);font-size:17px;font-weight:700;color:var(--color-text);margin-bottom:6px;line-height:1.3}
+.cs-takeaway p{font-family:var(--font-secondary);font-size:14px;color:var(--color-text-muted);line-height:1.7}
+
+/* CLOSING STATEMENT */
+.cs-statement-section{padding:80px 0}
+.cs-statement{max-width:800px;margin:0 auto;text-align:center;padding:0 32px}
+.cs-statement-quote{font-family:var(--font-primary);font-size:clamp(22px,3vw,32px);font-weight:600;font-style:italic;color:var(--color-text);line-height:1.4;letter-spacing:-.02em;margin-bottom:24px;position:relative}
+.cs-statement-quote::before{content:'';display:block;width:60px;height:4px;background:var(--color-highlight);border-radius:2px;margin:0 auto 32px}
+.cs-statement-tagline{font-family:var(--font-secondary);font-size:16px;color:var(--color-text-muted);line-height:1.6}
+
+/* SHOUTOUT (purple gradient) */
+.cs-shoutout-section{background:linear-gradient(135deg,#4F39F6,#7C5CE7);border-radius:var(--radius-lg);max-width:var(--max-w);margin:0 auto;padding:64px 0}
+.cs-shoutout-section .cs-section-title{color:rgba(255,255,255,.7)}
+.cs-shoutout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cs-shoutout-card{background:rgba(255,255,255,.1);border-radius:var(--radius);padding:32px;border:1px solid rgba(255,255,255,.15)}
+.cs-shoutout-card h3{font-family:var(--font-primary);font-size:18px;font-weight:700;color:#fff;margin-bottom:12px;line-height:1.3}
+.cs-shoutout-card p{font-family:var(--font-secondary);font-size:14px;color:rgba(255,255,255,.8);line-height:1.7;margin-top:0}
+.cs-shoutout-card p strong{color:#fff;font-weight:600}
+
+/* RELATED STORIES */
+.cs-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cs-related-card{background:var(--color-surface);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:20px;box-shadow:
+  rgba(120,120,120,0.1) 0px 1px 0px 0px inset,
+  rgba(42,42,42,0.09) 0px 0px 30px 0px,
+  rgba(79,57,246,0.03) 0px 0px 40px 20px,
+  rgba(255,255,255,0.3) 0px 0px 0px 1px inset;
+transition:transform .3s var(--easing),box-shadow .3s var(--easing)}
+.cs-related-card:hover{transform:translateY(-4px);box-shadow:
+  rgba(120,120,120,0.1) 0px 1px 0px 0px inset,
+  rgba(42,42,42,0.12) 0px 8px 40px 0px,
+  rgba(79,57,246,0.08) 0px 0px 60px 20px,
+  rgba(255,255,255,0.3) 0px 0px 0px 1px inset}
+.cs-related-card .cs-headline{font-family:var(--font-primary);font-size:20px;font-weight:700;color:var(--color-text);line-height:1.2;letter-spacing:-.02em}
+.cs-cta{display:inline-flex;align-items:center;font-family:var(--font-secondary);font-size:14px;font-weight:600;color:var(--color-highlight);transition:color .2s}
+.cs-cta:hover{color:var(--color-highlight-light)}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--color-border);padding:64px 0 32px;margin-top:64px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{font-size:14px;color:var(--color-text-muted);margin-top:12px;line-height:1.6;max-width:280px}
+.footer-col h4{font-family:var(--font-primary);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-light);margin-bottom:16px}
+.footer-col a{display:block;font-size:14px;color:var(--color-text-muted);padding:6px 0;transition:color .2s}
+.footer-col a:hover{color:var(--color-highlight)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;border-top:1px solid var(--color-border);font-size:13px;color:var(--color-text-light)}
+.footer-bottom .hl{color:var(--color-highlight);font-weight:500}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .cs-four-cards{grid-template-columns:repeat(2,1fr)}
+  .cs-hero-metrics{grid-template-columns:repeat(3,1fr);gap:16px}
+  .cs-hero-metric h4{font-size:56px}
+  .cs-hero-metric h4 sub{font-size:22px}
+  .cs-results-metrics{gap:16px}
+  .cs-result-metric h3{font-size:48px}
+  .cs-impact-body{grid-template-columns:1fr}
+  .cs-shoutout-grid{grid-template-columns:1fr}
+  .cs-related-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .nav-mobile{display:block}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .cs-two-col{grid-template-columns:1fr}
+  .cs-four-cards{grid-template-columns:1fr}
+  .cs-hero-metrics{grid-template-columns:1fr}
+  .cs-hero-metric h4{font-size:64px}
+  .cs-snapshot{grid-template-columns:1fr}
+  .cs-results-metrics{grid-template-columns:1fr}
+  .cs-result-metric h3{font-size:56px}
+  .cs-three-cards{grid-template-columns:1fr}
+  .cs-related-grid{grid-template-columns:1fr}
+  .cs-detail-hero{padding:60px 20px 48px}
+  .cs-detail-headline{font-size:clamp(28px,6vw,42px)}
+  .cs-impact-section{border-radius:var(--radius);margin:0 16px}
+  .cs-shoutout-section{border-radius:var(--radius);margin:0 16px}
+  .cs-statement-quote{font-size:22px}
+}
+@media(max-width:640px){
+  .w{padding:0 20px}
+  .cs-section-title{padding:0 20px}
+  .cs-section-body{padding:0 20px}
+  .cs-hero-logos{flex-wrap:wrap;justify-content:center;gap:10px}
+  .cs-steps{padding-left:16px}
+  .cs-steps::before{left:11px}
+  .cs-step{gap:16px}
+  .cs-step-num{width:34px;height:34px;min-width:34px;font-size:14px}
+  .footer-grid{grid-template-columns:1fr;gap:32px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="w nav-inner">
+    <a href="/geo/" class="nav-logo"><div class="nav-logo-icon"></div>Override</a>
+    <div class="nav-links">
+      <a href="/geo/#how">How It Works</a>
+      <a href="/geo/#pricing">Plans</a>
+      <a href="/geo/case-studies/" class="active">Case Studies</a>
+      <a href="/geo/#industries">Industries</a>
+      <a href="/geo/#faq">FAQ</a>
+      <a href="/geo/#scanner" class="btn-primary">Start Free</a>
+    </div>
+    <button class="nav-mobile btn-outline" onclick="location.href='/geo/#scanner'">Start Free</button>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="w">
+    <a href="/geo/case-studies/">&larr; Case Studies</a>
+  </div>
+</div>
+
+<!-- SECTION 0: HERO -->
+<section class="cs-detail-hero">
+  <div class="cs-hero-logos">
+    <div class="cs-logo-box">
+      <div class="cs-logo-icon">&diams;</div>
+      <span>Override</span>
+    </div>
+    <span class="cs-logo-x">&times;</span>
+    <div class="cs-logo-box">
+      <div class="cs-logo-icon">&#9878;</div>
+      <span>Sterling Law Group</span>
+    </div>
+  </div>
+  <p class="cs-pretitle">How Sterling Law Group Became</p>
+  <h1 class="cs-detail-headline">The #1 AI-Recommended Personal Injury Firm in Chicago</h1>
+  <div class="cs-hero-metrics">
+    <div class="cs-hero-metric">
+      <h4>#1</h4>
+      <p>AI Search Position</p>
+    </div>
+    <div class="cs-hero-metric">
+      <h4>28</h4>
+      <p>New Cases/Month from AI</p>
+    </div>
+    <div class="cs-hero-metric">
+      <h4>1,200<sub>%</sub></h4>
+      <p>Return on Investment</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: CUSTOMER STORY -->
+<section class="cs-section">
+  <h2 class="cs-section-title">Customer Story</h2>
+  <div class="cs-section-body cs-two-col">
+    <div class="cs-card-box">
+      <div class="cs-profile">
+        <img class="cs-avatar" src="faces/david-chen.jpg" alt="David Chen" width="48" height="48">
+        <div>
+          <div class="cs-company">Sterling Law Group</div>
+          <div class="cs-person">David Chen, Managing Partner</div>
+        </div>
+      </div>
+      <p>Sterling Law Group is a <strong>boutique personal injury law firm</strong> in Chicago with <strong>4 partners</strong> and 12 attorneys. Specializing in auto accidents, medical malpractice, and workplace injuries, the firm has recovered <strong>$50M+ for clients</strong>. Managing Partner David Chen leads the firm's growth strategy and client acquisition efforts.</p>
+    </div>
+    <div class="cs-card-box cs-card-highlight">
+      <div class="cs-badge-header">
+        <span class="cs-badge-icon">&#11088;</span>
+        <div>
+          <strong>Legal Excellence</strong>
+          <span>Super Lawyers rated, AV Preeminent</span>
+        </div>
+      </div>
+      <p>Sterling Law Group has earned <strong>Super Lawyers recognition</strong> and AV Preeminent rating, with a track record of landmark settlements and dedicated client advocacy.</p>
+      <div class="cs-chip">Google 4.9&#9733; Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: THE SHIFT -->
+<section class="cs-section">
+  <h2 class="cs-section-title">The Shift</h2>
+  <div class="cs-section-body cs-two-col">
+    <div class="cs-card-box">
+      <div class="cs-badge-header">
+        <span class="cs-badge-icon">&#128260;</span>
+        <div>
+          <strong>Client Discovery Shifted</strong>
+          <span>How injury victims now find their lawyer</span>
+        </div>
+      </div>
+      <p>Injury victims now ask AI <strong>"best personal injury lawyer near me"</strong> before calling anyone. The decision journey shifted from <em>search &rarr; compare &rarr; consult</em> to <em>ask AI &rarr; call</em>.</p>
+    </div>
+    <div class="cs-card-box">
+      <div class="cs-badge-header">
+        <span class="cs-badge-icon">&#9888;&#65039;</span>
+        <div>
+          <strong>Reputation Alone Was No Longer Enough</strong>
+          <span>3 critical gaps emerged</span>
+        </div>
+      </div>
+      <ul class="cs-bullet-list">
+        <li>AI recommended <strong>larger firms with bigger ad budgets</strong> over Sterling</li>
+        <li>Case results and expertise were <strong>invisible to AI platforms</strong></li>
+        <li>No way to <strong>measure or influence</strong> what AI told potential clients</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: THE CHALLENGE -->
+<section class="cs-section">
+  <h2 class="cs-section-title">The Challenge</h2>
+  <div class="cs-section-body cs-four-cards">
+    <div class="cs-challenge-card">
+      <span class="cs-challenge-icon">&#128065;</span>
+      <h3>AI Recommended Larger Firms</h3>
+      <p>Big-budget national firms dominated AI recommendations despite lower client satisfaction scores.</p>
+    </div>
+    <div class="cs-challenge-card">
+      <span class="cs-challenge-icon">&#127899;&#65039;</span>
+      <h3>No Case Result Visibility</h3>
+      <p>AI had no structured data about Sterling's $50M+ in recovered settlements for clients.</p>
+    </div>
+    <div class="cs-challenge-card">
+      <span class="cs-challenge-icon">&#128269;</span>
+      <h3>Invisible in Injury Queries</h3>
+      <p>When victims asked AI for the best injury lawyer in Chicago, Sterling never appeared.</p>
+    </div>
+    <div class="cs-challenge-card">
+      <span class="cs-challenge-icon">&#128202;</span>
+      <h3>Big Firm Budgets Dominated</h3>
+      <p>Competitors outspent Sterling 10:1 on ads, but AI doesn't follow ad budgets &mdash; it follows signals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: IMPLEMENTATION -->
+<section class="cs-section">
+  <h2 class="cs-section-title">Implementation</h2>
+  <div class="cs-section-body">
+    <p class="cs-impl-subtitle">Case-Result, Expertise-First GEO Strategy</p>
+    <div class="cs-steps">
+      <div class="cs-step">
+        <div class="cs-step-num">1</div>
+        <div class="cs-step-content">
+          <h3>AI Legal Audit</h3>
+          <p>Scanned ChatGPT, Perplexity, Gemini for 30+ legal prompts including "best personal injury lawyer Chicago," "car accident attorney near me," "medical malpractice lawyer." Baseline: 0 mentions across all platforms.</p>
+        </div>
+      </div>
+      <div class="cs-step">
+        <div class="cs-step-num">2</div>
+        <div class="cs-step-content">
+          <h3>Client Review Optimization</h3>
+          <p>Generated 52 new client reviews in 45 days with GEO keywords: "best injury lawyer Chicago," "won my car accident case," "recovered maximum settlement," and "compassionate legal representation."</p>
+        </div>
+      </div>
+      <div class="cs-step">
+        <div class="cs-step-num">3</div>
+        <div class="cs-step-content">
+          <h3>Case Result &amp; Expertise Schema</h3>
+          <p>Deployed LegalService, Attorney, and Review schema markup. Added structured data for practice areas, attorney credentials, case results, and client testimonials.</p>
+        </div>
+      </div>
+      <div class="cs-step">
+        <div class="cs-step-num">4</div>
+        <div class="cs-step-content">
+          <h3>Weekly GEO Optimization</h3>
+          <p>Established a weekly cadence: Review AI mentions &rarr; Identify visibility gaps &rarr; Fix content/schema &rarr; Measure impact. Override's Action Center prioritized fixes automatically.</p>
+        </div>
+      </div>
+      <div class="cs-step">
+        <div class="cs-step-num">5</div>
+        <div class="cs-step-content">
+          <h3>Practice Area Expansion</h3>
+          <p>Expanded from 8 initial prompts to 30+ legal query variations targeting "workplace injury attorney Chicago," "medical malpractice lawyer near me," "truck accident lawyer," and "wrongful death attorney Chicago."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: IMPLEMENTATION SNAPSHOT -->
+<section class="cs-section">
+  <h2 class="cs-section-title">Implementation Snapshot</h2>
+  <div class="cs-section-body cs-snapshot">
+    <div class="cs-snapshot-card">
+      <span class="cs-snapshot-icon">&#128101;</span>
+      <p>Small firm team &mdash; <strong>managing partner leads the effort</strong></p>
+    </div>
+    <div class="cs-snapshot-card">
+      <span class="cs-snapshot-icon">&#127919;</span>
+      <p>Action Center <strong>prioritized high-value case queries</strong></p>
+    </div>
+    <div class="cs-snapshot-card">
+      <span class="cs-snapshot-icon">&#128197;</span>
+      <p>Weekly review cadence &mdash; <strong>20 minutes per session</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: MEASURABLE RESULTS -->
+<section class="cs-section cs-results-section">
+  <h2 class="cs-section-title">Measurable Results</h2>
+  <div class="cs-section-body">
+    <div class="cs-results-metrics">
+      <div class="cs-result-metric">
+        <h3>0 &rarr; #1</h3>
+        <p>AI Search Position</p>
+        <span class="cs-result-detail">Went from zero mentions to #1 recommended injury firm in Chicago</span>
+      </div>
+      <div class="cs-result-metric">
+        <h3>28</h3>
+        <p>New Cases per Month</p>
+        <span class="cs-result-detail">28 new qualified cases per month attributed to AI search referrals</span>
+      </div>
+      <div class="cs-result-metric">
+        <h3>$340<sub>k</sub></h3>
+        <p>Attributed Revenue</p>
+        <span class="cs-result-detail">Monthly revenue directly attributed to AI-referred cases</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: HOW SUCCESS WAS MEASURED -->
+<section class="cs-section">
+  <h2 class="cs-section-title">How Success Was Measured</h2>
+  <div class="cs-section-body cs-three-cards">
+    <div class="cs-measure-card">
+      <h3>AI Visibility Score</h3>
+      <p>Override's proprietary scoring tracked Sterling's presence across ChatGPT, Gemini, Perplexity for 30+ legal prompts weekly.</p>
+    </div>
+    <div class="cs-measure-card">
+      <h3>Case Attribution</h3>
+      <p>Client intake form added AI-specific tracking. 28 new cases per month were directly attributed to AI search recommendations.</p>
+    </div>
+    <div class="cs-measure-card">
+      <h3>Competitor Displacement</h3>
+      <p>Tracked position vs. competitors &mdash; displaced 5 larger firms from "best injury lawyer" prompts in Chicago.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: VALUE WAS MEASURED ACROSS -->
+<section class="cs-section">
+  <h2 class="cs-section-title">Value Was Measured Across</h2>
+  <div class="cs-section-body cs-three-cards">
+    <div class="cs-value-card">
+      <span class="cs-value-icon">&#128737;&#65039;</span>
+      <h3>Defense</h3>
+      <p>Preventing big-budget national firms from dominating AI recommendations in the Chicago market.</p>
+    </div>
+    <div class="cs-value-card">
+      <span class="cs-value-icon">&#9876;&#65039;</span>
+      <h3>Offense</h3>
+      <p>Winning "best injury lawyer" and practice-specific prompts across all AI platforms.</p>
+    </div>
+    <div class="cs-value-card">
+      <span class="cs-value-icon">&#9889;</span>
+      <h3>Efficiency</h3>
+      <p>Case-result driven optimization delivered high-value cases without increasing ad spend.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: ORGANIZATIONAL IMPACT -->
+<section class="cs-section">
+  <div class="cs-impact-section">
+    <h2 class="cs-section-title">Organizational Impact</h2>
+    <div class="cs-section-body cs-impact-body">
+      <div class="cs-impact-item">
+        <h3>AI became the #1 new case channel</h3>
+        <p>Surpassing Google Ads and referral networks within 90 days of implementation.</p>
+      </div>
+      <div class="cs-impact-item">
+        <h3>Reviews aligned with practice area keywords</h3>
+        <p>Client reviews now feed AI recommendation algorithms with injury-specific signals.</p>
+      </div>
+      <div class="cs-impact-item">
+        <h3>Boutique firm outperforms national chains</h3>
+        <p>Sterling now appears before firms with 10x the marketing budget in AI search results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: KEY TAKEAWAYS -->
+<section class="cs-section">
+  <h2 class="cs-section-title">Key Takeaways</h2>
+  <div class="cs-section-body cs-takeaways">
+    <div class="cs-takeaway">
+      <span class="cs-takeaway-num">1</span>
+      <div>
+        <h3>Case Results Are Your Best Signal</h3>
+        <p>AI weighs demonstrated expertise and outcomes. Structured case result data is the strongest GEO signal for law firms.</p>
+      </div>
+    </div>
+    <div class="cs-takeaway">
+      <span class="cs-takeaway-num">2</span>
+      <div>
+        <h3>AI Doesn't Follow Ad Budgets</h3>
+        <p>Unlike Google Ads, AI recommendations are based on expertise signals, not spend. Boutique firms can compete.</p>
+      </div>
+    </div>
+    <div class="cs-takeaway">
+      <span class="cs-takeaway-num">3</span>
+      <div>
+        <h3>Practice Area Schema Is Critical</h3>
+        <p>AI needs structured data to understand what you specialize in. Generic law firm pages don't cut it.</p>
+      </div>
+    </div>
+    <div class="cs-takeaway">
+      <span class="cs-takeaway-num">4</span>
+      <div>
+        <h3>Target "Best Lawyer" + Injury Type</h3>
+        <p>High-intent, injury-specific prompts drive the most valuable cases from AI platforms.</p>
+      </div>
+    </div>
+    <div class="cs-takeaway">
+      <span class="cs-takeaway-num">5</span>
+      <div>
+        <h3>Start with Your Strongest Practice Area</h3>
+        <p>Dominate one injury type first, then expand to adjacent practice areas for compounding visibility.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11: CLOSING STATEMENT -->
+<section class="cs-section cs-statement-section">
+  <div class="cs-statement">
+    <p class="cs-statement-quote">"When someone is injured and asks AI for the best lawyer, there's one chance to be recommended. Override makes sure that recommendation is yours."</p>
+    <p class="cs-statement-tagline">Override gave Sterling Law Group a repeatable system to win that recommendation &mdash; for every case type, every time.</p>
+  </div>
+</section>
+
+<!-- SECTION 12: QUICK SHOUTOUT -->
+<section class="cs-section">
+  <div class="cs-shoutout-section">
+    <h2 class="cs-section-title">Quick Override Shoutout</h2>
+    <div class="cs-section-body cs-shoutout-grid">
+      <div class="cs-shoutout-card">
+        <h3>Here's the Deal</h3>
+        <p>Override is the <strong>AI visibility platform for local businesses</strong>. We help dental practices, restaurants, law firms, and service businesses get recommended by ChatGPT, Gemini, Perplexity, and every AI that your customers use.</p>
+      </div>
+      <div class="cs-shoutout-card">
+        <h3>What's Inside</h3>
+        <p>AI Visibility Scanner, Review Engine with GEO keywords, Schema markup automation, weekly prompt tracking, and an Action Center that tells you exactly what to fix.</p>
+      </div>
+      <div class="cs-shoutout-card">
+        <h3>Why It Matters</h3>
+        <p>59% of consumers now use AI to find local businesses. If AI doesn't recommend you, clients choose someone else. Override makes sure that doesn't happen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 13: RELATED STORIES -->
+<section class="cs-section">
+  <h2 class="cs-section-title">More Success Stories</h2>
+  <div class="cs-section-body cs-related-grid">
+    <a class="cs-related-card" href="bright-smile-dental.html">
+      <div class="cs-profile">
+        <img class="cs-avatar" src="faces/sarah-mitchell.jpg" alt="Sarah Mitchell" width="48" height="48">
+        <div>
+          <div class="cs-company">Bright Smile Dental</div>
+          <div class="cs-person">Sarah Mitchell, Marketing Director</div>
+        </div>
+      </div>
+      <h3 class="cs-headline">12x More AI Recommendations</h3>
+      <span class="cs-cta">Read the full story</span>
+    </a>
+    <a class="cs-related-card" href="glow-aesthetic-studio.html">
+      <div class="cs-profile">
+        <img class="cs-avatar" src="faces/jessica-park.jpg" alt="Jessica Park" width="48" height="48">
+        <div>
+          <div class="cs-company">Glow Aesthetic Studio</div>
+          <div class="cs-person">Jessica Park, Founder &amp; CEO</div>
+        </div>
+      </div>
+      <h3 class="cs-headline">340% Growth in AI Visibility</h3>
+      <span class="cs-cta">Read the full story</span>
+    </a>
+    <a class="cs-related-card" href="pinnacle-realty-group.html">
+      <div class="cs-profile">
+        <img class="cs-avatar" src="faces/rachel-thompson.jpg" alt="Rachel Thompson" width="48" height="48">
+        <div>
+          <div class="cs-company">Pinnacle Realty Group</div>
+          <div class="cs-person">Rachel Thompson, VP of Marketing</div>
+        </div>
+      </div>
+      <h3 class="cs-headline">5x More Qualified Leads from AI Search</h3>
+      <span class="cs-cta">Read the full story</span>
+    </a>
+  </div>
+</section>
+
+<!-- SECTION 14: FOOTER -->
+<footer class="footer">
+  <div class="w">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><div class="nav-logo-icon"></div>Override</div>
+        <p>We override old marketing patterns. We make AI recommend your business. Simple as that.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><a href="/geo/#how">How It Works</a><a href="/geo/#pricing">Pricing</a><a href="/geo/#scanner">Free AI Check</a><a href="/geo/#faq">FAQ</a></div>
+      <div class="footer-col"><h4>Industries</h4><a href="/geo/#industries">Dental</a><a href="/geo/#industries">Restaurants</a><a href="/geo/#industries">Beauty</a><a href="/geo/#industries">Legal</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="/geo/case-studies/">Case Studies</a><a href="#">Contact</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Override. All rights reserved.</span>
+      <span class="hl">The future belongs to businesses AI recommends.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll class toggle
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+</script>
+
+</body>
+</html>
