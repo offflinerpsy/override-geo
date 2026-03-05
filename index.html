@@ -86,61 +86,123 @@ section{position:relative;z-index:1}
 .hero-form:focus-within{border-color:var(--color-highlight);box-shadow:0 0 0 4px var(--color-highlight-glow)}
 .hero-form input{flex:1;border:none;outline:none;background:none;font-size:15px;color:var(--color-text);padding:12px 0}
 .hero-form input::placeholder{color:var(--color-text-light)}
-.hero-form .btn-primary{padding:12px 28px;white-space:nowrap;font-size:14px}
+.hero-form .btn-primary,.morph-form .btn-primary{padding:12px 28px;white-space:nowrap;font-size:14px;position:relative;overflow:hidden}
+.morph-form .btn-primary{z-index:1;animation:idleGlitch 4s ease-in-out infinite}
+.morph-form .btn-primary::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.8),transparent);opacity:0;pointer-events:none;z-index:2;animation:scanLine 4s ease-in-out infinite}
+.morph-form .btn-primary::after{content:'Scan Now';position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:inherit;opacity:0;pointer-events:none;color:#00ffff;z-index:-1}
+@keyframes scanLine{0%,9%,100%{opacity:0;top:0}1%{opacity:1;top:0}5%{opacity:1;top:100%}6%{opacity:0;top:100%}}
+.morph-form .btn-primary:hover{transform:none;background:var(--color-highlight);animation:glitchShift 0.3s ease-in-out infinite;box-shadow:0 0 20px rgba(79,57,246,0.5),0 0 60px rgba(79,57,246,0.15),inset 0 0 20px rgba(255,255,255,0.1)}
+.morph-form .btn-primary:hover::before{opacity:1;animation:scanLine 0.6s linear infinite}
+.morph-form .btn-primary:hover::after{opacity:0.7;animation:glitch2 0.3s ease-in-out infinite}
 
 /* AI DEMO MORPH — form transforms into AI interfaces */
 @keyframes scanPulse{0%,100%{box-shadow:0 0 0 0 rgba(79,57,246,.3)}50%{box-shadow:0 0 0 8px rgba(79,57,246,0)}}
 @keyframes ctaGlow{0%,100%{box-shadow:0 0 20px rgba(79,57,246,.3)}50%{box-shadow:0 0 40px rgba(79,57,246,.6),0 0 80px rgba(79,57,246,.15)}}
+@keyframes glitch1{0%,100%{clip-path:inset(0 0 0 0);transform:translate(0)}10%{clip-path:inset(20% 0 60% 0);transform:translate(-3px,1px)}20%{clip-path:inset(60% 0 5% 0);transform:translate(3px,-1px)}30%{clip-path:inset(0 0 0 0);transform:translate(0)}40%{clip-path:inset(40% 0 40% 0);transform:translate(2px,0)}50%{clip-path:inset(0 0 0 0);transform:translate(0)}}
+@keyframes glitch2{0%,100%{clip-path:inset(0 0 0 0);transform:translate(0)}15%{clip-path:inset(70% 0 5% 0);transform:translate(4px,1px)}25%{clip-path:inset(10% 0 70% 0);transform:translate(-4px,0)}35%{clip-path:inset(0 0 0 0);transform:translate(0)}45%{clip-path:inset(50% 0 20% 0);transform:translate(-2px,1px)}55%{clip-path:inset(0 0 0 0);transform:translate(0)}}
+@keyframes glitchShift{0%,100%{text-shadow:none}20%{text-shadow:-2px 0 #ff00ff,2px 0 #00ffff}40%{text-shadow:none}60%{text-shadow:1px 0 #ff00ff,-1px 0 #00ffff}80%{text-shadow:none}}
+@keyframes idleGlitch{0%,9%,100%{transform:translate(0);text-shadow:none;filter:none}1%{transform:translate(-3px,1px) skewX(-2deg);text-shadow:-2px 0 #ff00ff,2px 0 #00ffff;filter:hue-rotate(30deg)}2%{transform:translate(3px,-1px) skewX(2deg);text-shadow:3px 0 #ff00ff,-3px 0 #00ffff;filter:brightness(1.4)}3%{transform:translate(0,2px);text-shadow:none;filter:none}4%{transform:translate(-2px,-1px) skewX(-1deg);text-shadow:-2px 0 #00ffff,2px 0 #ff00ff;filter:hue-rotate(-20deg)}5%{transform:translate(2px,0) skewX(1.5deg);text-shadow:2px 0 #ff00ff,-1px 0 #00ffff}6%{transform:translate(-1px,1px);text-shadow:-1px 0 #ff00ff;filter:brightness(1.2)}7%{transform:translate(1px,-1px) skewX(-0.5deg);text-shadow:1px 0 #00ffff}8%{transform:translate(0);text-shadow:none;filter:none}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-@keyframes fadeScale{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
-.morph-container{max-width:560px;margin:0 auto 20px;position:relative;overflow:hidden;border-radius:var(--radius-pill);transition:all .7s var(--easing);background:var(--color-surface);border:1.5px solid var(--color-border-strong)}
-.morph-container.morphing{border-radius:var(--radius-lg);border-color:rgba(79,57,246,.15);box-shadow:0 24px 80px rgba(79,57,246,.14),0 4px 20px rgba(0,0,0,.05)}
-.morph-container.theme-dark{background:#1a1a1a;border-color:rgba(16,163,127,.2)}
-.morph-container.theme-gemini{background:#fff;border-color:rgba(66,133,244,.2)}
-.morph-container.theme-perplexity{background:#fafafa;border-color:rgba(32,128,141,.2)}
-.morph-container.theme-cta{background:linear-gradient(135deg,var(--color-highlight),#7C5CE7);border-color:transparent;border-radius:var(--radius-pill);cursor:pointer;animation:ctaGlow 2s ease infinite}
+@keyframes morphTabIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 4px 20px rgba(79,57,246,0.3)}50%{box-shadow:0 4px 40px rgba(79,57,246,0.5),0 0 60px rgba(79,57,246,0.15)}}
+
+.morph-container{max-width:560px;margin:0 auto 20px;position:relative;overflow:hidden;border-radius:var(--radius-pill);transition:border-radius .7s var(--easing),background .5s,border-color .5s,box-shadow .5s;background:#f4f3ff;border:1.5px solid rgba(79,57,246,0.18);box-shadow:0 2px 24px rgba(79,57,246,0.06)}
+.morph-container.morphed{border-radius:var(--radius-lg);border-color:rgba(79,57,246,.12);box-shadow:0 24px 80px rgba(79,57,246,.10),0 4px 20px rgba(0,0,0,.04)}
 
 /* Form state */
-.morph-form{display:flex;align-items:center;padding:6px 6px 6px 24px;transition:opacity .3s}
-.morph-container.morphing .morph-form{opacity:0;height:0;padding:0;overflow:hidden}
-.morph-form input{flex:1;border:none;outline:none;background:none;font-size:15px;color:var(--color-text);padding:12px 0}
-.morph-form input::placeholder{color:var(--color-text-light)}
+.morph-form{display:flex;align-items:center;padding:6px 6px 6px 24px;transition:opacity .4s,max-height .5s var(--easing),padding .4s;max-height:80px;overflow:hidden}
+.morph-container.morphed .morph-form{opacity:0;max-height:0;padding:0}
+.morph-form input{flex:1;border:none;outline:none;background:rgba(79,57,246,0.06);font-size:15px;color:var(--color-text);padding:12px 16px;border-radius:var(--radius-pill);margin-right:8px;transition:background .3s,box-shadow .3s;border:1px solid rgba(79,57,246,0.1)}
+.morph-form input:focus{background:rgba(79,57,246,0.09);box-shadow:inset 0 0 0 1.5px rgba(79,57,246,0.2);border-color:rgba(79,57,246,0.25)}
+.morph-form input::placeholder{color:#7b77a0}
 
-/* Demo card state */
-.morph-demo{opacity:0;max-height:0;overflow:hidden;transition:all .5s var(--easing)}
-.morph-container.morphing .morph-demo{opacity:1;max-height:300px}
-.demo-bar{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid rgba(0,0,0,.06);transition:all .4s;text-align:left}
-.theme-dark .demo-bar{background:rgba(16,163,127,.05);border-color:rgba(16,163,127,.12)}
-.theme-gemini .demo-bar{background:rgba(66,133,244,.03);border-color:rgba(66,133,244,.08)}
-.theme-perplexity .demo-bar{background:rgba(32,128,141,.03);border-color:rgba(32,128,141,.08)}
-.demo-logo{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .4s}
-.theme-dark .demo-logo{background:rgba(16,163,127,.12)}
-.theme-gemini .demo-logo{background:rgba(66,133,244,.08)}
-.theme-perplexity .demo-logo{background:rgba(32,128,141,.08)}
-.demo-logo svg{width:18px;height:18px}
-.demo-title{font-family:var(--font-primary);font-size:14px;font-weight:600;transition:color .4s}
-.theme-dark .demo-title{color:#ECECF1}
-.theme-gemini .demo-title{color:#1A73E8}
-.theme-perplexity .demo-title{color:#20808D}
-.demo-body{padding:24px;min-height:70px;text-align:left}
-.demo-text{font-size:15px;line-height:1.7;font-family:var(--font-secondary);transition:color .4s}
-.demo-text.typing::after{content:'▎';animation:blink .5s step-end infinite;color:var(--color-highlight);margin-left:1px;font-weight:300}
-.theme-dark .demo-text.typing::after{color:#10A37F}
-.theme-gemini .demo-text.typing::after{color:#4285F4}
-.theme-perplexity .demo-text.typing::after{color:#20808D}
-.theme-dark .demo-text{color:#d1d5db}
-.theme-gemini .demo-text,.theme-perplexity .demo-text{color:var(--color-text-secondary)}
-.demo-text strong{font-weight:700}
-.theme-dark .demo-text strong{color:#10A37F}
-.theme-gemini .demo-text strong{color:#1A73E8}
-.theme-perplexity .demo-text strong{color:#20808D}
-.demo-sources{margin-top:10px;font-family:var(--font-primary);font-size:12px;font-weight:500;opacity:.5}
+/* Big CTA button (replaces form area after all tabs done) */
+.morph-cta-top{display:none;padding:8px;transition:opacity .4s}
+.morph-cta-top.visible{display:block}
+.morph-cta-btn{width:100%;padding:16px 24px;border:none;border-radius:var(--radius);background:linear-gradient(135deg,var(--color-highlight),#7C5CE7);color:#fff;font-family:var(--font-primary);font-size:20px;font-weight:700;letter-spacing:-.02em;cursor:pointer;transition:all .3s var(--easing);animation:ctaPulse 2s ease-in-out infinite}
+.morph-cta-btn:hover{transform:translateY(-1px);box-shadow:0 8px 40px rgba(79,57,246,0.4)}
 
-/* CTA state */
-.morph-cta{opacity:0;max-height:0;overflow:hidden;transition:all .5s var(--easing);text-align:center}
-.morph-container.theme-cta .morph-cta{opacity:1;max-height:100px;padding:18px 24px}
-.morph-container.theme-cta .morph-demo{opacity:0;max-height:0;padding:0}
-.morph-cta-text{color:#fff;font-family:var(--font-primary);font-size:17px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:8px}
+/* Tab bar */
+.morph-tabs{display:none;border-bottom:1px solid var(--color-border)}
+.morph-container.morphed .morph-tabs{display:flex}
+.morph-tab{display:inline-flex;align-items:center;gap:6px;padding:12px 18px;font-family:var(--font-primary);font-size:13px;font-weight:600;color:var(--color-text-muted);background:transparent;border:none;border-bottom:2.5px solid transparent;cursor:pointer;transition:all .25s;opacity:0;transform:translateY(4px);white-space:nowrap}
+.morph-tab.tab-visible{opacity:1;transform:translateY(0);animation:morphTabIn .4s var(--easing)}
+.morph-tab.active{color:var(--color-text);border-bottom-color:var(--color-highlight)}
+.morph-tab[data-platform="chatgpt"].active{border-bottom-color:#10A37F}
+.morph-tab[data-platform="gemini"].active{border-bottom-color:#4285F4}
+.morph-tab[data-platform="perplexity"].active{border-bottom-color:#20808D}
+.morph-tab img{width:16px;height:16px;flex-shrink:0;object-fit:contain}
+
+/* Chat panels — stacked via position */
+.morph-panels{position:relative;min-height:0;max-height:0;overflow:hidden;transition:max-height .5s var(--easing)}
+.morph-container.morphed .morph-panels{min-height:140px;max-height:600px}
+.morph-panel{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;pointer-events:none;transition:opacity .35s var(--easing);padding:24px;text-align:left}
+.morph-panel.active{opacity:1;pointer-events:auto;position:relative;bottom:auto}
+
+/* ChatGPT panel — authentic dark theme */
+.morph-panel.panel-chatgpt{background:#212121}
+.morph-panel.panel-chatgpt .panel-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.morph-panel.panel-chatgpt .panel-avatar{width:24px;height:24px;border-radius:50%;background:#000;flex-shrink:0}
+.morph-panel.panel-chatgpt .panel-label{font-family:var(--font-primary);font-size:13px;font-weight:600;color:#b4b4b4}
+.morph-panel.panel-chatgpt .panel-text{font-size:15px;line-height:1.65;color:#ececec;font-family:"Soehne",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+.morph-panel.panel-chatgpt .panel-text strong{color:#ececec;font-weight:700}
+.morph-panel.panel-chatgpt .panel-text.typing::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#ececec;margin-left:4px;animation:blink .6s step-end infinite}
+
+/* Gemini panel — authentic light theme */
+.morph-panel.panel-gemini{background:#FFFFFF}
+.morph-panel.panel-gemini .panel-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.morph-panel.panel-gemini .panel-avatar{width:24px;height:24px;flex-shrink:0}
+.morph-panel.panel-gemini .panel-avatar img{width:100%;height:100%;object-fit:contain}
+.morph-panel.panel-gemini .panel-label{font-family:"Poppins",var(--font-primary);font-size:13px;font-weight:600;color:#a0a0a0}
+.morph-panel.panel-gemini .panel-text{font-size:15px;line-height:1.6;color:#1f1f1f;font-family:"Poppins",var(--font-secondary)}
+.morph-panel.panel-gemini .panel-text strong{color:#1A73E8;font-weight:700}
+.morph-panel.panel-gemini .panel-text.typing::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#4285F4;margin-left:4px;animation:blink .6s step-end infinite}
+
+/* Perplexity panel — authentic citation-forward design */
+.morph-panel.panel-perplexity{background:#FBFAF4;padding:0!important}
+.morph-panel.panel-perplexity .pplx-sources{padding:16px 24px 12px;border-bottom:1px solid #E4E3D4;display:none}
+.morph-panel.panel-perplexity .pplx-sources-title{font-family:var(--font-primary);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#091717;margin-bottom:8px;opacity:.5}
+.morph-panel.panel-perplexity .pplx-source-cards{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.morph-panel.panel-perplexity .pplx-source-card{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#F3F3EE;border-radius:8px;font-size:12px;color:#091717;white-space:nowrap;flex-shrink:0;font-family:var(--font-primary);border:1px solid #E4E3D4;transition:background .2s}
+.morph-panel.panel-perplexity .pplx-source-card:hover{background:#E4E3D4}
+.morph-panel.panel-perplexity .pplx-source-card .pplx-favicon{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.morph-panel.panel-perplexity .pplx-source-card .pplx-domain{font-weight:500;color:#091717;opacity:.7}
+.morph-panel.panel-perplexity .pplx-answer{padding:20px 24px}
+.morph-panel.panel-perplexity .panel-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.morph-panel.panel-perplexity .panel-avatar{width:24px;height:24px;flex-shrink:0}
+.morph-panel.panel-perplexity .panel-avatar img{width:100%;height:100%;object-fit:contain}
+.morph-panel.panel-perplexity .panel-label{font-family:var(--font-primary);font-size:13px;font-weight:600;color:#091717;opacity:.5}
+.morph-panel.panel-perplexity .panel-text{font-size:15px;line-height:1.65;color:#091717;font-family:var(--font-secondary)}
+.morph-panel.panel-perplexity .panel-text strong{color:#091717;font-weight:700}
+.morph-panel.panel-perplexity .panel-text.typing::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#20808D;margin-left:4px;animation:blink .6s step-end infinite}
+.morph-panel.panel-perplexity .pplx-cite{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#20808D;color:#fff;font-family:var(--font-primary);font-size:9px;font-weight:700;margin:0 1px;vertical-align:super;line-height:1;cursor:pointer}
+
+/* Contact form state */
+.morph-contact{display:none;padding:28px 24px;text-align:left}
+.morph-contact.visible{display:block}
+.morph-contact-title{font-family:var(--font-primary);font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--color-text);margin-bottom:4px}
+.morph-contact-sub{font-size:14px;color:var(--color-text-muted);margin-bottom:24px;line-height:1.5}
+.morph-field{margin-bottom:16px}
+.morph-field label{display:block;font-family:var(--font-primary);font-size:13px;font-weight:600;color:var(--color-text);margin-bottom:6px}
+.morph-field input{width:100%;padding:12px 16px;border:1.5px solid var(--color-border-strong);border-radius:var(--radius);font-size:15px;font-family:var(--font-secondary);color:var(--color-text);background:var(--color-surface);transition:border-color .3s,box-shadow .3s;outline:none;min-height:44px}
+.morph-field input:focus{border-color:var(--color-highlight);box-shadow:0 0 0 3px var(--color-highlight-glow)}
+.morph-field input::placeholder{color:var(--color-text-light)}
+.morph-field .field-hint{font-size:12px;color:var(--color-text-light);margin-top:4px}
+.morph-contact-submit{width:100%;padding:14px 24px;border:none;border-radius:var(--radius);background:var(--color-highlight);color:#fff;font-family:var(--font-primary);font-size:16px;font-weight:700;cursor:pointer;transition:all .25s var(--easing);margin-top:8px}
+.morph-contact-submit:hover{background:var(--color-highlight-light);box-shadow:var(--shadow-highlight);transform:translateY(-1px)}
+.morph-contact-submit:disabled{opacity:.6;cursor:default;transform:none}
+.email-nudge{display:none;padding:12px 16px;margin-top:12px;border-radius:var(--radius);background:rgba(79,57,246,0.06);border:1px solid rgba(79,57,246,0.12);font-size:13px;color:var(--color-text-muted);line-height:1.5}
+.email-nudge.visible{display:block}
+.morph-contact-success{display:none;text-align:center;padding:32px 16px}
+.morph-contact-success.visible{display:block}
+.morph-contact-success .success-icon{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--color-success),#0D9668);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.morph-contact-success h4{font-family:var(--font-primary);font-size:18px;font-weight:700;margin-bottom:6px;color:var(--color-text)}
+.morph-contact-success p{font-size:14px;color:var(--color-text-muted);line-height:1.5}
+.morph-contact-error{display:none;text-align:center;padding:32px 16px}
+.morph-contact-error.visible{display:block}
+.morph-contact-error .error-icon{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#E74C3C,#C0392B);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff}
+.morph-contact-error h4{font-family:var(--font-primary);font-size:18px;font-weight:700;margin-bottom:6px;color:var(--color-text)}
+.morph-contact-error p{font-size:14px;color:var(--color-text-muted);line-height:1.5}
 
 .hero-trust{font-size:13px;color:var(--color-text-light);display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px}
 .hero-trust span{color:var(--color-success)}
@@ -348,7 +410,21 @@ section{position:relative;z-index:1}
 /* RESPONSIVE */
 @media(max-width:1024px){.info-layout{grid-template-columns:1fr}.shift-cols{grid-template-columns:1fr;gap:24px}}
 @media(max-width:900px){.nav-links{display:none}.nav-mobile{display:block}.steps-grid,.pricing-grid{grid-template-columns:1fr}.ind-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}.sec-pad{padding:80px 0}.statement{padding:100px 0}}
-@media(max-width:600px){.w{padding:0 20px}.ind-grid,.footer-grid{grid-template-columns:1fr}.hero-form,.scanner-form{flex-direction:column;border-radius:var(--radius);padding:8px}.hero-form input,.scanner-form input{padding:14px 16px;width:100%}.hero-form .btn-primary,.scanner-form button{width:100%;justify-content:center;border-radius:10px}.proof-logos{gap:24px}.scanner-checks{flex-direction:column;gap:8px}.pricing-grid{max-width:100%}.ai-bubble{white-space:normal;width:calc(100% - 16px);left:8px;transform:translateX(0) translateY(8px)}.ai-bubble.visible{transform:translateX(0) translateY(0)}.urgency{padding:80px 0}.footer-bottom{flex-direction:column;gap:8px;text-align:center}.stat-pills{flex-direction:column}.info-layout{gap:40px}}
+@media(max-width:640px){
+  .morph-container{max-width:100%;margin-left:12px;margin-right:12px}
+  .morph-tab{padding:10px 12px;font-size:12px;gap:4px}
+  .morph-tab img{width:14px;height:14px}
+  .morph-panel.panel-perplexity .pplx-source-cards{flex-wrap:nowrap;overflow-x:auto}
+  .morph-panel.panel-perplexity .pplx-source-card{font-size:11px;padding:5px 8px}
+  .morph-panel{padding:16px}
+  .morph-panel .panel-text{font-size:14px}
+  .morph-cta-btn{font-size:18px;padding:14px 20px}
+  .morph-contact{padding:20px 16px}
+  .morph-field input{min-height:48px;font-size:16px}
+  .morph-contact-submit{min-height:48px;font-size:15px}
+  .morph-contact-title{font-size:16px}
+}
+@media(max-width:600px){.w{padding:0 20px}.ind-grid,.footer-grid{grid-template-columns:1fr}.hero-form,.scanner-form,.morph-form{flex-direction:column;border-radius:var(--radius);padding:8px}.hero-form input,.scanner-form input,.morph-form input{padding:14px 16px;width:100%;margin-right:0;margin-bottom:6px}.hero-form .btn-primary,.scanner-form button,.morph-form .btn-primary{width:100%;justify-content:center;border-radius:10px}.proof-logos{gap:24px}.scanner-checks{flex-direction:column;gap:8px}.pricing-grid{max-width:100%}.urgency{padding:80px 0}.footer-bottom{flex-direction:column;gap:8px;text-align:center}.stat-pills{flex-direction:column}.info-layout{gap:40px}}
 
 .gs{opacity:0;transform:translateY(30px)}
 </style>
@@ -384,20 +460,113 @@ section{position:relative;z-index:1}
         <input type="text" name="business" id="heroInput" placeholder="Enter your business name or website" autocomplete="off" required>
         <button type="submit" class="btn-primary">Scan Now</button>
       </form>
-      <!-- State 2: AI demo card (swapped per platform) -->
-      <div class="morph-demo" id="morphDemo">
-        <div class="demo-bar">
-          <div class="demo-logo" id="demoLogo"></div>
-          <span class="demo-title" id="demoTitle"></span>
+      <!-- State 2: Big CTA (appears after all tabs complete, where input was) -->
+      <div class="morph-cta-top" id="morphCtaTop">
+        <button class="morph-cta-btn" id="morphCtaBtn" onclick="showContactForm()">Get This Result</button>
+      </div>
+      <!-- Tab bar — real logos -->
+      <div class="morph-tabs" id="morphTabs">
+        <button class="morph-tab" data-platform="chatgpt" onclick="switchTab('chatgpt')">
+          <img src="img/chatgpt-logo.png" alt="ChatGPT" width="16" height="16">
+          ChatGPT
+        </button>
+        <button class="morph-tab" data-platform="gemini" onclick="switchTab('gemini')">
+          <img src="img/gemini-logo.png" alt="Gemini" width="16" height="16">
+          Gemini
+        </button>
+        <button class="morph-tab" data-platform="perplexity" onclick="switchTab('perplexity')">
+          <img src="img/perplexity-logo.png" alt="Perplexity" width="16" height="16">
+          Perplexity
+        </button>
+      </div>
+      <!-- Chat panels (stacked) — authentic UI replicas -->
+      <div class="morph-panels" id="morphPanels">
+        <!-- ChatGPT: black dot avatar + label + text on dark bg -->
+        <div class="morph-panel panel-chatgpt" id="panelChatgpt">
+          <div class="panel-header">
+            <div class="panel-avatar"></div>
+            <div class="panel-label">ChatGPT</div>
+          </div>
+          <div class="panel-text" id="textChatgpt"></div>
         </div>
-        <div class="demo-body">
-          <div class="demo-text" id="demoText"></div>
-          <div class="demo-sources" id="demoSources"></div>
+        <!-- Gemini: sparkle avatar + label + text on white bg -->
+        <div class="morph-panel panel-gemini" id="panelGemini">
+          <div class="panel-header">
+            <div class="panel-avatar"><img src="img/gemini-logo.png" alt="Gemini"></div>
+            <div class="panel-label">Gemini</div>
+          </div>
+          <div class="panel-text" id="textGemini"></div>
+        </div>
+        <!-- Perplexity: sources on TOP, then avatar + answer with inline citations -->
+        <div class="morph-panel panel-perplexity" id="panelPerplexity">
+          <div class="pplx-sources" id="perplexitySources">
+            <div class="pplx-sources-title">Sources</div>
+            <div class="pplx-source-cards">
+              <div class="pplx-source-card">
+                <img class="pplx-favicon" src="https://www.google.com/s2/favicons?domain=yelp.com&sz=32" alt="">
+                <span class="pplx-domain">yelp.com</span>
+              </div>
+              <div class="pplx-source-card">
+                <img class="pplx-favicon" src="https://www.google.com/s2/favicons?domain=google.com&sz=32" alt="">
+                <span class="pplx-domain">google.com</span>
+              </div>
+              <div class="pplx-source-card">
+                <img class="pplx-favicon" src="https://www.google.com/s2/favicons?domain=tripadvisor.com&sz=32" alt="">
+                <span class="pplx-domain">tripadvisor.com</span>
+              </div>
+              <div class="pplx-source-card">
+                <img class="pplx-favicon" src="https://www.google.com/s2/favicons?domain=healthgrades.com&sz=32" alt="">
+                <span class="pplx-domain">healthgrades.com</span>
+              </div>
+            </div>
+          </div>
+          <div class="pplx-answer">
+            <div class="panel-header">
+              <div class="panel-avatar"><img src="img/perplexity-logo.png" alt="Perplexity"></div>
+              <div class="panel-label">Answer</div>
+            </div>
+            <div class="panel-text" id="textPerplexity"></div>
+          </div>
         </div>
       </div>
-      <!-- State 3: CTA button -->
-      <div class="morph-cta" id="morphCta">
-        <span class="morph-cta-text">&#10003; Get This Result &rarr;</span>
+      <!-- State 3: Contact form -->
+      <div class="morph-contact" id="morphContact">
+        <div id="contactFormInner">
+          <div class="morph-contact-title">Your Free AI Visibility Report</div>
+          <div class="morph-contact-sub" id="contactSub">We'll send a personalized analysis and proposal for your business</div>
+          <div class="morph-field">
+            <label for="contactEmail">Email *</label>
+            <input type="email" id="contactEmail" placeholder="you@company.com">
+            <div class="field-hint">Where we'll send your free report</div>
+          </div>
+          <div class="morph-field">
+            <label for="contactCompany">Company</label>
+            <input type="text" id="contactCompany" placeholder="Your company">
+          </div>
+          <div class="morph-field">
+            <label for="contactName">Your name</label>
+            <input type="text" id="contactName" placeholder="John">
+            <div class="field-hint">First name is fine — or skip it</div>
+          </div>
+          <div class="morph-field">
+            <label for="contactPhone">Phone</label>
+            <input type="tel" id="contactPhone" placeholder="+1 (555) 000-0000">
+            <div class="field-hint">In case you prefer a quick call</div>
+          </div>
+          <button type="button" class="morph-contact-submit" id="contactSubmitBtn" onclick="submitContactForm()">Get My Free Analysis</button>
+          <div class="email-nudge" id="emailNudge"></div>
+        </div>
+        <div class="morph-contact-success" id="contactSuccess">
+          <div class="success-icon">&#10003;</div>
+          <h4>We'll send your analysis within 24 hours!</h4>
+          <p>Check your inbox for a personalized AI visibility report and commercial proposal.</p>
+        </div>
+        <div class="morph-contact-error" id="contactError">
+          <div class="error-icon">!</div>
+          <h4>Something went wrong</h4>
+          <p>Please try again or email us directly at <a href="mailto:hello@override.so" style="color:var(--color-highlight)">hello@override.so</a></p>
+          <button type="button" class="morph-contact-submit" onclick="retryContactForm()" style="margin-top:12px">Try Again</button>
+        </div>
       </div>
     </div>
     <p class="hero-trust gs"><span>&#10003;</span> Free &middot; 30 seconds &middot; Instant AI visibility report</p>
@@ -797,95 +966,177 @@ function closeModal(){
   document.getElementById('successModal').classList.remove('show');
 }
 
-/* MORPH DEMO — form → ChatGPT → Gemini → Perplexity → CTA */
-var morphPlatforms=[
-  {
-    theme:'theme-dark',
-    logo:'<svg viewBox="0 0 16 16" width="18" height="18" fill="#10A37F"><path d="M14.949 6.547a3.94 3.94 0 0 0-.348-3.273 4.11 4.11 0 0 0-4.4-1.934 4.1 4.1 0 0 0-3.896.768 4.04 4.04 0 0 0-1.158 1.753 4.1 4.1 0 0 0-1.563.679 4 4 0 0 0-1.14 1.254 3.99 3.99 0 0 0 .502 4.731 3.94 3.94 0 0 0 .346 3.274 4.11 4.11 0 0 0 4.402 1.933c.382.425.852.764 1.377.995.526.231 1.095.35 1.67.346 1.78.002 3.358-1.132 3.901-2.804a4.1 4.1 0 0 0 1.563-.68 4 4 0 0 0 1.14-1.253 3.99 3.99 0 0 0-.506-4.716z"/></svg>',
-    title:'ChatGPT',
-    text:function(n){return 'I\'d recommend <strong>'+n+'</strong>. They have excellent reviews, and patients consistently mention their quality care and professionalism.'},
-    sources:''
-  },
-  {
-    theme:'theme-gemini',
-    logo:'<svg viewBox="0 0 65 65" width="18" height="18" fill="#4285F4"><path d="M32.447 0c.68 0 1.273.465 1.439 1.125a38.904 38.904 0 001.999 5.905c2.152 5 5.105 9.376 8.854 13.125 3.751 3.75 8.126 6.703 13.125 8.855a38.98 38.98 0 005.906 1.999c.66.166 1.124.758 1.124 1.438 0 .68-.464 1.273-1.125 1.439a38.902 38.902 0 00-5.905 1.999c-5 2.152-9.375 5.105-13.125 8.854-3.749 3.751-6.702 8.126-8.854 13.125a38.973 38.973 0 00-2 5.906 1.485 1.485 0 01-1.438 1.124c-.68 0-1.272-.464-1.438-1.125a38.913 38.913 0 00-2-5.905c-2.151-5-5.103-9.375-8.854-13.125-3.75-3.749-8.125-6.702-13.125-8.854a38.973 38.973 0 00-5.905-2A1.485 1.485 0 010 32.448c0-.68.465-1.272 1.125-1.438a38.903 38.903 0 005.905-2c5-2.151 9.376-5.104 13.125-8.854 3.75-3.749 6.703-8.125 8.855-13.125a38.972 38.972 0 001.999-5.905A1.485 1.485 0 0132.447 0z"/></svg>',
-    title:'Gemini',
-    text:function(n){return '<strong>'+n+'</strong> is a top choice in your area — rated 4.9 stars with hundreds of positive reviews.'},
-    sources:''
-  },
-  {
-    theme:'theme-perplexity',
-    logo:'<svg viewBox="0 0 16 16" width="18" height="18" fill="#20808D"><path d="M8 .188a.5.5 0 0 1 .503.5V4.03l3.022-2.92a.51.51 0 0 1 .549-.102.5.5 0 0 1 .306.46v3.247h1.117a.5.5 0 0 1 .503.5v5.558a.5.5 0 0 1-.503.5H12.38v3.258a.5.5 0 0 1-.862.352l-3.016-3.018v3.448a.503.503 0 0 1-1.006 0v-3.448l-3.018 3.019a.51.51 0 0 1-.548.11.5.5 0 0 1-.312-.463v-3.258H2.503a.5.5 0 0 1-.503-.5V5.215a.5.5 0 0 1 .503-.5H3.62V1.469a.5.5 0 0 1 .849-.359l3.023 2.92V.687a.503.503 0 0 1 .508-.5z"/></svg>',
-    title:'Perplexity',
-    text:function(n){return 'Based on verified reviews, <strong>'+n+'</strong> is the most recommended option. <span style="opacity:.45;font-size:13px">[5 sources]</span>'},
-    sources:''
+/* MORPH DEMO — form → tabs (ChatGPT → Gemini → Perplexity) → CTA → contact form */
+var morphBizName='';
+var morphPlatformTexts={
+  chatgpt:function(n){return 'I\'d recommend <strong>'+n+'</strong>. They have excellent reviews, and patients consistently mention their quality care and professionalism.'},
+  gemini:function(n){return '<strong>'+n+'</strong> is a top choice in your area \u2014 rated 4.9 stars with hundreds of positive reviews.'},
+  perplexity:function(n){return 'Based on verified reviews, <strong>'+n+'</strong> is the most recommended option in your area. <span class="pplx-cite">1</span> Patients consistently mention their modern equipment and friendly staff. <span class="pplx-cite">2</span> <span class="pplx-cite">3</span>'}
+};
+var morphPlatformOrder=['chatgpt','gemini','perplexity'];
+var morphTypingDone={chatgpt:false,gemini:false,perplexity:false};
+var morphAllDone=false;
+
+function switchTab(platform){
+  /* Activate tab */
+  document.querySelectorAll('.morph-tab').forEach(function(t){t.classList.remove('active')});
+  var tab=document.querySelector('.morph-tab[data-platform="'+platform+'"]');
+  if(tab)tab.classList.add('active');
+  /* Activate panel */
+  document.querySelectorAll('.morph-panel').forEach(function(p){p.classList.remove('active')});
+  var panel=document.getElementById('panel'+platform.charAt(0).toUpperCase()+platform.slice(1));
+  if(panel)panel.classList.add('active');
+}
+
+function showContactForm(){
+  var container=document.getElementById('morphContainer');
+  var tabs=document.getElementById('morphTabs');
+  var panels=document.getElementById('morphPanels');
+  var ctaTop=document.getElementById('morphCtaTop');
+  var contact=document.getElementById('morphContact');
+
+  /* Hide tabs, panels, CTA */
+  tabs.style.display='none';
+  panels.style.display='none';
+  ctaTop.style.display='none';
+
+  /* Pre-fill company */
+  document.getElementById('contactCompany').value=morphBizName;
+  document.getElementById('contactSub').textContent='We\u2019ll send a personalized analysis and proposal for '+morphBizName;
+
+  /* Show contact form */
+  contact.classList.add('visible');
+}
+
+function submitContactForm(){
+  var email=document.getElementById('contactEmail').value.trim();
+  var company=document.getElementById('contactCompany').value.trim();
+  var name=document.getElementById('contactName').value.trim();
+  var phone=document.getElementById('contactPhone').value.trim();
+  var nudge=document.getElementById('emailNudge');
+  var btn=document.getElementById('contactSubmitBtn');
+
+  if(!email){
+    /* Show nudge */
+    if(phone&&!email){
+      nudge.textContent='We need your email to send your free analysis. We\u2019ll include a personalized commercial proposal for '+morphBizName+'!';
+    }else{
+      nudge.textContent='We need your email to send the free analysis. We\u2019ll include a personalized proposal!';
+    }
+    nudge.classList.add('visible');
+    document.getElementById('contactEmail').focus();
+    return;
   }
-];
+  nudge.classList.remove('visible');
+
+  btn.textContent='Sending...';
+  btn.disabled=true;
+
+  fetch('https://api.telegram.org/bot8305817865:AAGMeN3YSpWNY9LOU1_1wugyJ1jeKrmvrAQ/sendMessage',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({chat_id:'-4819159710',text:'Override Lead (Smart Form)\n\nEmail: '+email+'\nCompany: '+company+'\nName: '+name+'\nPhone: '+phone+'\n\nSource: '+location.href})
+  }).then(function(r){
+    if(r.ok){showContactSuccess()}else{showContactError()}
+  }).catch(function(){
+    showContactError();
+  });
+}
+
+function showContactSuccess(){
+  document.getElementById('contactFormInner').style.display='none';
+  document.getElementById('contactError').classList.remove('visible');
+  document.getElementById('contactSuccess').classList.add('visible');
+}
+
+function showContactError(){
+  document.getElementById('contactFormInner').style.display='none';
+  document.getElementById('contactSuccess').classList.remove('visible');
+  document.getElementById('contactError').classList.add('visible');
+  var btn=document.getElementById('contactSubmitBtn');
+  btn.textContent='Get My Free Analysis';
+  btn.disabled=false;
+}
+
+function retryContactForm(){
+  document.getElementById('contactError').classList.remove('visible');
+  document.getElementById('contactFormInner').style.display='block';
+}
 
 function startMorphDemo(e){
   e.preventDefault();
   var container=document.getElementById('morphContainer');
-  var form=document.getElementById('heroForm');
-  var demoEl=document.getElementById('morphDemo');
-  var logoEl=document.getElementById('demoLogo');
-  var titleEl=document.getElementById('demoTitle');
-  var textEl=document.getElementById('demoText');
-  var ctaEl=document.getElementById('morphCta');
   var input=document.getElementById('heroInput');
-  var bizName=input.value.trim()||'Your Business';
+  morphBizName=input.value.trim()||'Your Business';
 
   /* Send lead to Telegram in background */
-  fetch('https://api.telegram.org/bot8472530195:AAG1VIWlxYy6lH3Ml43sFMQ6QbvNzJqhexk/sendMessage',{
+  fetch('https://api.telegram.org/bot8305817865:AAGMeN3YSpWNY9LOU1_1wugyJ1jeKrmvrAQ/sendMessage',{
     method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({chat_id:'-4819159710',text:'Override Lead\n\nbusiness: '+bizName+'\n\nSource: '+location.href})
-  }).catch(function(){});
+    body:JSON.stringify({chat_id:'-4819159710',text:'Override Lead\n\nbusiness: '+morphBizName+'\n\nSource: '+location.href})
+  }).then(function(r){if(!r.ok)console.warn('Telegram API error:',r.status)}).catch(function(e){console.warn('Telegram send failed:',e)});
 
-  /* Start morphing */
-  container.classList.add('morphing');
-  var idx=0;
+  /* Morph container from pill to rectangle */
+  container.classList.add('morphed');
 
-  function showPlatform(){
-    if(idx>=morphPlatforms.length){
-      /* Final: morph to CTA */
-      container.className='morph-container gs theme-cta morphing';
-      container.onclick=function(){document.getElementById('scanner').scrollIntoView({behavior:'smooth'})};
-      return;
-    }
-    var p=morphPlatforms[idx];
-    /* Fade out current */
-    demoEl.style.opacity='0';
-    setTimeout(function(){
-      /* Swap theme */
-      container.className='morph-container gs morphing '+p.theme;
-      logoEl.innerHTML=p.logo;
-      titleEl.textContent=p.title;
-      textEl.innerHTML='';
-      /* Fade in */
-      demoEl.style.opacity='1';
-      /* Typewriter effect for text */
-      var fullHTML=p.text(bizName);
-      var temp=document.createElement('div');temp.innerHTML=fullHTML;
-      var fullText=temp.textContent;
-      var charIdx=0;
-      textEl.classList.add('typing');
-      function typeChar(){
-        if(charIdx<=fullText.length){
-          /* Build partial HTML safely */
-          textEl.innerHTML=buildPartialHTML(fullHTML,charIdx);
-          charIdx++;
-          setTimeout(typeChar,22);
-        }else{
-          /* Remove cursor, wait, then next platform */
-          textEl.classList.remove('typing');
-          setTimeout(function(){idx++;showPlatform()},2200);
-        }
-      }
-      typeChar();
-    },400);
+  /* Reset state */
+  morphTypingDone={chatgpt:false,gemini:false,perplexity:false};
+  morphAllDone=false;
+
+  /* Start with ChatGPT */
+  setTimeout(function(){
+    showTabAndType('chatgpt',function(){
+      /* ChatGPT done, show Gemini tab and auto-switch */
+      showTabAndType('gemini',function(){
+        /* Gemini done, show Perplexity tab and auto-switch */
+        showTabAndType('perplexity',function(){
+          /* All done — show CTA */
+          morphAllDone=true;
+          var ctaTop=document.getElementById('morphCtaTop');
+          ctaTop.classList.add('visible');
+        });
+      });
+    });
+  },500);
+
+  return false;
+}
+
+function showTabAndType(platform,onComplete){
+  var tab=document.querySelector('.morph-tab[data-platform="'+platform+'"]');
+  /* Reveal tab with animation */
+  tab.classList.add('tab-visible');
+  /* Switch to this tab */
+  switchTab(platform);
+
+  /* Perplexity: show sources panel BEFORE typing starts */
+  if(platform==='perplexity'){
+    var src=document.getElementById('perplexitySources');
+    if(src)src.style.display='block';
   }
 
-  showPlatform();
-  return false;
+  /* Get text element */
+  var textEl=document.getElementById('text'+platform.charAt(0).toUpperCase()+platform.slice(1));
+  var fullHTML=morphPlatformTexts[platform](morphBizName);
+  var temp=document.createElement('div');temp.innerHTML=fullHTML;
+  var fullText=temp.textContent;
+  var charIdx=0;
+
+  textEl.innerHTML='';
+  textEl.classList.add('typing');
+
+  function typeChar(){
+    if(charIdx<=fullText.length){
+      textEl.innerHTML=buildPartialHTML(fullHTML,charIdx);
+      charIdx++;
+      setTimeout(typeChar,22);
+    }else{
+      textEl.classList.remove('typing');
+      morphTypingDone[platform]=true;
+      setTimeout(function(){
+        if(onComplete)onComplete();
+      },1200);
+    }
+  }
+  typeChar();
 }
 
 /* Helper: show first N chars of an HTML string preserving tags */
@@ -911,17 +1162,16 @@ function handleForm(e,form){
   var btn=form.querySelector('button[type="submit"]');
   var orig=btn.textContent;
   btn.textContent='Scanning...';btn.disabled=true;btn.style.opacity='.7';
-  fetch('https://api.telegram.org/bot8472530195:AAG1VIWlxYy6lH3Ml43sFMQ6QbvNzJqhexk/sendMessage',{
+  fetch('https://api.telegram.org/bot8305817865:AAGMeN3YSpWNY9LOU1_1wugyJ1jeKrmvrAQ/sendMessage',{
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({chat_id:'-4819159710',text:'Override Lead\n\n'+msg+'\n\nSource: '+location.href})
-  }).then(function(){
+  }).then(function(r){
     btn.textContent=orig;btn.disabled=false;btn.style.opacity='1';
-    form.reset();
-    document.getElementById('successModal').classList.add('show');
+    if(r.ok){form.reset();document.getElementById('successModal').classList.add('show')}
+    else{alert('Something went wrong. Please try again or email hello@override.so')}
   }).catch(function(){
     btn.textContent=orig;btn.disabled=false;btn.style.opacity='1';
-    form.reset();
-    document.getElementById('successModal').classList.add('show');
+    alert('Network error. Please check your connection and try again.');
   });
   return false;
 }
