@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Section Preview — Override</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<style>
+:root {
+  --font-primary: 'Sora', -apple-system, sans-serif;
+  --font-secondary: 'DM Sans', -apple-system, sans-serif;
+  --color-bg: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-text: #080808;
+  --color-text-secondary: #1a1a1a;
+  --color-text-muted: #5f5b56;
+  --color-text-light: #94918c;
+  --color-highlight: #4F39F6;
+  --color-highlight-light: #615FFF;
+  --color-highlight-subtle: rgba(79,57,246,0.06);
+  --color-success: #10B981;
+  --color-danger: #EF4444;
+  --color-amber: #E8930C;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 100px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.05);
+  --shadow-lg: 0 16px 64px rgba(0,0,0,0.08);
+  --easing: cubic-bezier(.195,.495,.26,.945);
+  --max-w: 1140px;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-secondary);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.w { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+
+/* ── Page context hint ── */
+.preview-hint {
+  text-align: center;
+  padding: 40px 24px 24px;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-light);
+  letter-spacing: 0.04em;
+}
+.preview-hint span {
+  background: var(--color-highlight-subtle);
+  color: var(--color-highlight);
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+}
+
+/* ═══════════════════════════════════════════
+   INFOGRAPHIC SECTION — Waffle Dots (Refined)
+   ═══════════════════════════════════════════ */
+.infographic {
+  padding: 100px 0 120px;
+  background: linear-gradient(160deg, #f0ecff 0%, #f5f0ff 30%, #fff5f0 60%, #fef3eb 100%);
+  position: relative;
+  overflow: hidden;
+}
+.infographic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(79,57,246,.1), transparent);
+}
+.infographic::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(79,57,246,.1), transparent);
+}
+
+/* ── Header ── */
+.info-header {
+  margin-bottom: 64px;
+}
+.info-tag {
+  display: inline-block;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--color-highlight);
+  margin-bottom: 16px;
+  opacity: 0;
+  transform: translateY(12px);
+}
+.info-headline {
+  font-family: var(--font-primary);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--color-text);
+  opacity: 0;
+  transform: translateY(16px);
+}
+.info-headline em {
+  font-style: normal;
+  color: var(--color-highlight);
+}
+.info-sub {
+  font-size: 16px;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  max-width: 540px;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* ── Main layout: 2 columns ── */
+.info-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+/* ── Left: Big number + waffles ── */
+.info-hero-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-num {
+  font-family: var(--font-primary);
+  font-size: clamp(64px, 9vw, 88px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  line-height: 0.88;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  position: relative;
+}
+.hero-num::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-highlight), rgba(79,57,246,0.2));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.hero-desc {
+  font-size: 16px;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  max-width: 260px;
+  padding-top: 14px;
+}
+
+/* ── Waffle section ── */
+.waffles-label {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-light);
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(10px);
+}
+.waffles-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.waffle-col {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.waffle-year {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.waffle-pct {
+  font-family: var(--font-primary);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: -.03em;
+  margin-bottom: 14px;
+}
+.waffle-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  width: fit-content;
+}
+.wf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(0,0,0,0.06);
+  border: 1px solid rgba(79,57,246,0.04);
+  transition: background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.wf-dot.filled {
+  background: var(--color-highlight);
+  border-color: var(--color-highlight);
+  box-shadow: 0 1px 5px rgba(79,57,246,0.35);
+}
+
+/* ── Mini stats row under waffles ── */
+.mini-stats {
+  display: flex;
+  gap: 24px;
+  margin-top: 36px;
+}
+.mini-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(79,57,246,0.06);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(12px);
+}
+.mini-stat-val {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--color-highlight);
+  letter-spacing: -.02em;
+}
+.mini-stat-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+  max-width: 140px;
+}
+
+/* ── Right: Platform visibility card ── */
+.platforms-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(79,57,246,0.06), 0 4px 16px rgba(0,0,0,0.03);
+  border: 1px solid rgba(79,57,246,0.06);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+}
+.platforms-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  background: rgba(79,57,246,0.015);
+}
+.platforms-dot { width: 8px; height: 8px; border-radius: 50%; }
+.platforms-dot:nth-child(1) { background: #FF5F57; }
+.platforms-dot:nth-child(2) { background: #FEBC2E; }
+.platforms-dot:nth-child(3) { background: #28C840; }
+.platforms-title {
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-light);
+  margin-left: 8px;
+}
+.platforms-body {
+  padding: 28px 24px;
+}
+
+/* Platform rows */
+.plat-row {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  opacity: 0;
+  transform: translateX(-14px);
+}
+.plat-row:last-child { border-bottom: none; }
+
+.plat-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+.plat-logo img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.plat-name {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  flex: 1;
+}
+
+.plat-bar-wrap {
+  width: 120px;
+  margin-right: 16px;
+}
+.plat-bar-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(0,0,0,0.04);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.plat-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 2px;
+  transition: width 1.3s var(--easing);
+}
+
+.plat-status {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.plat-status.st-rec  { color: var(--color-success); background: rgba(16,185,129,0.08); }
+.plat-status.st-cite { color: var(--color-highlight); background: rgba(79,57,246,0.06); }
+.plat-status.st-ment { color: var(--color-amber); background: rgba(232,147,12,0.08); }
+.plat-status.st-none { color: var(--color-danger); background: rgba(239,68,68,0.06); }
+
+/* ── Stat badge at bottom of card ── */
+.plat-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(0,0,0,0.04);
+  background: rgba(79,57,246,0.015);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.plat-footer-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.plat-footer-val {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-highlight);
+  letter-spacing: -.02em;
+}
+.plat-footer-label {
+  font-size: 11px;
+  color: var(--color-text-light);
+}
+.plat-footer-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(0,0,0,0.08);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .info-layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+@media (max-width: 640px) {
+  .infographic { padding: 72px 0 80px; }
+  .info-header { margin-bottom: 48px; }
+
+  .info-hero-stat {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-num { font-size: 64px; }
+  .hero-desc { padding-top: 0; max-width: 100%; }
+
+  .waffles-row { gap: 16px; }
+  .waffle-grid { gap: 3px; }
+  .wf-dot { width: 6px; height: 6px; }
+
+  .mini-stats { flex-direction: column; gap: 10px; }
+
+  .plat-bar-wrap { width: 72px; margin-right: 10px; }
+  .plat-name { font-size: 13px; }
+  .plat-status { font-size: 10px; padding: 2px 8px; }
+
+  .plat-footer { flex-direction: column; gap: 8px; }
+  .plat-footer-sep { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="preview-hint">
+  <span>Data Section — Refined Preview</span>
+</div>
+
+<!-- The actual section as it will appear on the site -->
+<section class="infographic" id="infographic">
+  <div class="w">
+
+    <!-- Header -->
+    <div class="info-header">
+      <p class="info-tag">The Blind Spot</p>
+      <h2 class="info-headline">Your competitor gets <em>recommended</em> by AI. You don't.</h2>
+      <p class="info-sub">Right now, ChatGPT is answering "best dentist near me" — and hand-picking who to recommend. Your competitor is already there. Without AI visibility, your business doesn't exist in the new search.</p>
+    </div>
+
+    <!-- 2-column layout -->
+    <div class="info-layout">
+
+      <!-- LEFT: Hero number + waffle grids + mini stats -->
+      <div>
+        <div class="info-hero-stat" id="heroStat">
+          <div class="hero-num" id="heroNum" data-target="59" data-suffix="%">0%</div>
+          <div class="hero-desc">of consumers now trust AI over Google — and there's no page two. You're either the recommendation, or you're invisible.</div>
+        </div>
+
+        <div class="waffles-label" id="wafflesLabel">The shift is accelerating — every quarter</div>
+
+        <div class="waffles-row" id="wafflesRow">
+          <div class="waffle-col">
+            <div class="waffle-year">2023</div>
+            <div class="waffle-pct">15%</div>
+            <div class="waffle-grid" data-pct="15"></div>
+          </div>
+          <div class="waffle-col">
+            <div class="waffle-year">2024</div>
+            <div class="waffle-pct">38%</div>
+            <div class="waffle-grid" data-pct="38"></div>
+          </div>
+          <div class="waffle-col">
+            <div class="waffle-year">2025</div>
+            <div class="waffle-pct">59%</div>
+            <div class="waffle-grid" data-pct="59"></div>
+          </div>
+        </div>
+
+        <div class="mini-stats" id="miniStats">
+          <div class="mini-stat">
+            <div class="mini-stat-val">4.4x</div>
+            <div class="mini-stat-label">higher purchase intent from AI referrals vs paid ads</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val">+340%</div>
+            <div class="mini-stat-label">AI search growth YoY — Google declines for the first time</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Platform visibility card -->
+      <div>
+        <div class="platforms-card" id="platCard">
+          <div class="platforms-header">
+            <div class="platforms-dot"></div>
+            <div class="platforms-dot"></div>
+            <div class="platforms-dot"></div>
+            <span class="platforms-title">Competitor's AI Visibility</span>
+          </div>
+          <div class="platforms-body" id="platBody">
+            <div class="plat-row">
+              <div class="plat-logo" style="background:rgba(16,185,129,0.08)">
+                <img src="img/chatgpt-logo.png" alt="ChatGPT">
+              </div>
+              <span class="plat-name">ChatGPT</span>
+              <div class="plat-bar-wrap">
+                <div class="plat-bar-track"><div class="plat-bar-fill" data-width="92" style="background:var(--color-success)"></div></div>
+              </div>
+              <span class="plat-status st-rec">Recommended</span>
+            </div>
+            <div class="plat-row">
+              <div class="plat-logo" style="background:rgba(79,57,246,0.06)">
+                <img src="img/perplexity-logo.png" alt="Perplexity">
+              </div>
+              <span class="plat-name">Perplexity</span>
+              <div class="plat-bar-wrap">
+                <div class="plat-bar-track"><div class="plat-bar-fill" data-width="74" style="background:var(--color-highlight)"></div></div>
+              </div>
+              <span class="plat-status st-cite">Cited</span>
+            </div>
+            <div class="plat-row">
+              <div class="plat-logo" style="background:rgba(232,147,12,0.08)">
+                <img src="img/gemini-logo.png" alt="Google AI">
+              </div>
+              <span class="plat-name">Google AI</span>
+              <div class="plat-bar-wrap">
+                <div class="plat-bar-track"><div class="plat-bar-fill" data-width="45" style="background:var(--color-amber)"></div></div>
+              </div>
+              <span class="plat-status st-ment">Mentioned</span>
+            </div>
+            <div class="plat-row">
+              <div class="plat-logo" style="background:rgba(239,68,68,0.06)">
+                <img src="img/gemini-logo.png" alt="Gemini">
+              </div>
+              <span class="plat-name">Gemini</span>
+              <div class="plat-bar-wrap">
+                <div class="plat-bar-track"><div class="plat-bar-fill" data-width="8" style="background:var(--color-danger)"></div></div>
+              </div>
+              <span class="plat-status st-none">Not Found</span>
+            </div>
+          </div>
+          <div class="plat-footer">
+            <div class="plat-footer-stat">
+              <span class="plat-footer-val" style="color:var(--color-success)">3/4</span>
+              <span class="plat-footer-label">platforms recommend them</span>
+            </div>
+            <div class="plat-footer-sep"></div>
+            <div class="plat-footer-stat">
+              <span class="plat-footer-val" style="color:var(--color-danger)">0/4</span>
+              <span class="plat-footer-label">recommend you</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div style="height:120px;background:var(--color-bg)"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ── Helpers ── */
+  function easeOutQuint(t){ return 1 - Math.pow(1-t, 5); }
+
+  function animateNumber(el, duration){
+    var target = parseFloat(el.dataset.target);
+    var decimals = parseInt(el.dataset.decimals || '0');
+    var prefix = el.dataset.prefix || '';
+    var suffix = el.dataset.suffix || '';
+    var start = performance.now();
+    function tick(now){
+      var p = Math.min((now-start)/duration, 1);
+      var v = (easeOutQuint(p)*target).toFixed(decimals);
+      el.textContent = prefix + v + suffix;
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ── Generate waffle dot grids ── */
+  document.querySelectorAll('.waffle-grid').forEach(function(grid){
+    var pct = parseInt(grid.dataset.pct);
+    for(var i = 0; i < 100; i++){
+      var dot = document.createElement('div');
+      dot.className = 'wf-dot';
+      var row = Math.floor(i / 10);
+      var col = i % 10;
+      dot.style.transitionDelay = ((row + col) * 22) + 'ms';
+      if(i < pct) dot.dataset.fill = 'true';
+      grid.appendChild(dot);
+    }
+  });
+
+  /* ── Simplified: animate everything with gsap ScrollTrigger ── */
+  /* Header — animate on load */
+  gsap.to('.info-tag', {opacity:1, y:0, duration:0.6, ease:'power2.out', delay:0.2});
+  gsap.to('.info-headline', {opacity:1, y:0, duration:0.7, ease:'power2.out', delay:0.35});
+  gsap.to('.info-sub', {opacity:1, y:0, duration:0.7, ease:'power2.out', delay:0.5});
+
+  /* Hero stat */
+  gsap.to('#heroStat', {
+    opacity:1, y:0, duration:0.9, ease:'power3.out',
+    scrollTrigger:{trigger:'#heroStat', start:'top bottom', once:true},
+    onStart:function(){
+      animateNumber(document.getElementById('heroNum'), 2200);
+      setTimeout(function(){ document.getElementById('heroNum').classList.add('revealed'); }, 400);
+    }
+  });
+
+  /* Waffle label */
+  gsap.to('#wafflesLabel', {
+    opacity:1, y:0, duration:0.5, ease:'power2.out',
+    scrollTrigger:{trigger:'#wafflesLabel', start:'top bottom', once:true}
+  });
+
+  /* Waffle columns — staggered */
+  gsap.utils.toArray('.waffle-col').forEach(function(col, i){
+    gsap.to(col, {
+      opacity:1, y:0, duration:0.7, ease:'power2.out', delay: i * 0.25,
+      scrollTrigger:{trigger:'#wafflesRow', start:'top bottom', once:true},
+      onStart:function(){
+        setTimeout(function(){
+          col.querySelectorAll('.wf-dot[data-fill]').forEach(function(dot){
+            dot.classList.add('filled');
+          });
+        }, 100);
+      }
+    });
+  });
+
+  /* Mini stats */
+  gsap.utils.toArray('.mini-stat').forEach(function(s, i){
+    gsap.to(s, {
+      opacity:1, y:0, duration:0.6, ease:'power2.out', delay: i * 0.15,
+      scrollTrigger:{trigger:'#miniStats', start:'top bottom', once:true}
+    });
+  });
+
+  /* Platform card */
+  gsap.to('#platCard', {
+    opacity:1, y:0, duration:0.8, ease:'power3.out',
+    scrollTrigger:{trigger:'#platCard', start:'top bottom', once:true}
+  });
+
+  /* Platform rows — staggered with bar fills */
+  gsap.utils.toArray('#platBody .plat-row').forEach(function(row, i){
+    gsap.to(row, {
+      opacity:1, x:0, duration:0.55, ease:'power2.out', delay: 0.3 + i * 0.12,
+      scrollTrigger:{trigger:'#platCard', start:'top bottom', once:true},
+      onStart:function(){
+        var fill = row.querySelector('.plat-bar-fill');
+        if(fill) setTimeout(function(){ fill.style.width = fill.dataset.width + '%'; }, 200);
+      }
+    });
+  });
+});
+</script>
+
+<!-- Pseudo-element animation via class -->
+<style>
+.hero-num.revealed::after {
+  transform: scaleX(1);
+  transition: transform 1s var(--easing) 0.3s;
+}
+</style>
+
+</body>
+</html>

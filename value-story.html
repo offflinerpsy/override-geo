@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Value Story — Scroll-Pinned Prototype v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#050505;color:#fff;overflow-x:hidden}
+
+/* spacers */
+.spacer{height:100vh;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:28px;font-weight:700;color:#333}
+
+/* ═══════════════════════════════════════
+   VALUE STORY — Dark Premium v2
+   ═══════════════════════════════════════ */
+.vs-wrapper{height:300vh;position:relative}
+.vs-inner{height:100vh;width:100%;display:flex;align-items:center;position:relative;overflow:hidden;background:#050505}
+
+/* Animated gradient background */
+.vs-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.vs-orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:0;transition:opacity 1.5s,background 1.5s,transform 1.5s}
+.vs-orb-1{width:600px;height:600px;top:-10%;right:-5%}
+.vs-orb-2{width:400px;height:400px;bottom:5%;left:10%}
+.vs-orb-3{width:300px;height:300px;top:40%;right:30%}
+.vs-orb.visible{opacity:1}
+.vs-orb.s1{background:radial-gradient(circle,rgba(239,68,68,.25),rgba(239,68,68,.05))}
+.vs-orb.s2{background:radial-gradient(circle,rgba(79,57,246,.25),rgba(79,57,246,.05))}
+.vs-orb.s3{background:radial-gradient(circle,rgba(16,185,129,.25),rgba(16,185,129,.05))}
+
+/* Floating particles canvas */
+#vsParticles{position:absolute;inset:0;pointer-events:none}
+
+.vs-container{max-width:1240px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:center;width:100%;position:relative;z-index:2}
+
+/* ── LEFT: Text Cards ── */
+.vs-text{position:relative;min-height:420px}
+.vs-card{position:absolute;inset:0;opacity:0;transform:translateY(24px);pointer-events:none;visibility:hidden;transition:none}
+.vs-card.active{opacity:1;transform:translateY(0);pointer-events:auto;visibility:visible;transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+
+.vs-step{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:100px;margin-bottom:24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.06)}
+.vs-step .step-num{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff}
+.vs-step.red{color:#EF4444;background:rgba(239,68,68,.08)}.vs-step.red .step-num{background:#EF4444}
+.vs-step.purple{color:#A78BFA;background:rgba(79,57,246,.1)}.vs-step.purple .step-num{background:#4F39F6}
+.vs-step.green{color:#34D399;background:rgba(16,185,129,.1)}.vs-step.green .step-num{background:#10B981}
+
+.vs-title{font-family:'Sora',sans-serif;font-size:clamp(26px,3.2vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:16px;color:#fff}
+.vs-desc{font-size:15px;line-height:1.75;color:rgba(255,255,255,.5);margin-bottom:28px}
+
+.vs-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.vs-list li{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.65);line-height:1.5}
+.vs-list .mark{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.mark-red{background:rgba(239,68,68,.15);color:#EF4444}
+.mark-purple{background:rgba(79,57,246,.15);color:#A78BFA}
+.mark-green{background:rgba(16,185,129,.15);color:#34D399}
+
+/* Progress dots */
+.vs-dots{display:flex;gap:8px;margin-top:36px}
+.vs-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.1);transition:all .5s cubic-bezier(.22,1,.36,1)}
+.vs-dot.active{width:28px;border-radius:4px}
+.vs-dot.red{background:#EF4444}
+.vs-dot.purple{background:#4F39F6}
+.vs-dot.green{background:#10B981}
+
+/* ── RIGHT: Animated Dashboard ── */
+.vs-dashboard-wrap{position:relative;perspective:1000px}
+
+.vs-dashboard{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:24px;
+  padding:32px;
+  backdrop-filter:blur(40px);
+  -webkit-backdrop-filter:blur(40px);
+  position:relative;
+  animation:vsFloat 6s ease-in-out infinite;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.03),
+    0 20px 80px rgba(0,0,0,.4),
+    0 2px 4px rgba(0,0,0,.2);
+}
+@keyframes vsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* Dashboard header */
+.vs-dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.vs-dash-title{font-family:'Sora',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,.4);transition:color .8s}
+.vs-dash-badge{font-size:12px;font-weight:700;padding:5px 14px;border-radius:100px;transition:all .8s;letter-spacing:.02em}
+.vs-dash-badge.red{background:rgba(239,68,68,.12);color:#EF4444;box-shadow:0 0 20px rgba(239,68,68,.15)}
+.vs-dash-badge.purple{background:rgba(79,57,246,.12);color:#A78BFA;box-shadow:0 0 20px rgba(79,57,246,.15)}
+.vs-dash-badge.green{background:rgba(16,185,129,.12);color:#34D399;box-shadow:0 0 20px rgba(16,185,129,.15)}
+
+/* Score Ring — BIG */
+.vs-score{display:flex;align-items:center;gap:28px;margin-bottom:28px}
+.vs-ring{width:120px;height:120px;position:relative;flex-shrink:0}
+.vs-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.vs-ring-bg{fill:none;stroke:rgba(255,255,255,.06);stroke-width:7}
+.vs-ring-fill{fill:none;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1),stroke 1s}
+.vs-ring-glow{fill:none;stroke-width:14;stroke-linecap:round;opacity:.25;filter:blur(6px);transition:stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1),stroke 1s}
+.vs-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vs-ring-num{font-family:'Sora',sans-serif;font-size:38px;font-weight:800;letter-spacing:-.04em;transition:color 1s}
+.vs-ring-label{font-size:11px;color:rgba(255,255,255,.3);font-weight:500;margin-top:-2px}
+/* Pulse glow on ring */
+.vs-ring::after{content:'';position:absolute;inset:-8px;border-radius:50%;opacity:0;transition:opacity 1s,box-shadow 1s}
+.vs-ring.pulse::after{animation:ringPulse 3s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:.6;transform:scale(1.04)}}
+.vs-ring.red::after{box-shadow:0 0 40px rgba(239,68,68,.2)}
+.vs-ring.purple::after{box-shadow:0 0 40px rgba(79,57,246,.2)}
+.vs-ring.green::after{box-shadow:0 0 40px rgba(16,185,129,.2)}
+
+.vs-score-meta{flex:1}
+.vs-score-title{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,.85);margin-bottom:6px}
+.vs-score-sub{font-size:12px;color:rgba(255,255,255,.35);transition:color .8s;line-height:1.5}
+
+/* Status Items */
+.vs-statuses{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.vs-status{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);transition:all .5s}
+.vs-status-name{font-family:'Sora',sans-serif;font-size:12px;font-weight:600;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:8px}
+.vs-status-icon{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:9px}
+.vs-status-badge{font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px;transition:all .6s}
+.badge-red{background:rgba(239,68,68,.1);color:#EF4444}
+.badge-purple{background:rgba(79,57,246,.1);color:#A78BFA}
+.badge-green{background:rgba(16,185,129,.1);color:#34D399}
+
+/* Animated Bar Chart */
+.vs-bars{display:flex;align-items:flex-end;gap:6px;height:64px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04)}
+.vs-bar{flex:1;border-radius:4px 4px 0 0;transition:height 1.2s cubic-bezier(.22,1,.36,1),background .8s;min-height:4px;position:relative}
+.vs-bar::after{content:'';position:absolute;inset:0;border-radius:inherit;opacity:.4;filter:blur(4px);background:inherit}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .vs-container{grid-template-columns:1fr;gap:40px;padding:0 24px}
+  .vs-text{min-height:auto;position:relative}
+  .vs-card{position:relative;display:none}
+  .vs-card.active{display:block}
+  .vs-orb{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Spacer -->
+<div class="spacer">↓ Scroll down ↓</div>
+
+<!-- ═══════════════════════════════════════
+     VALUE STORY SECTION v2
+     ═══════════════════════════════════════ -->
+<div class="vs-wrapper" id="valueStory">
+  <div class="vs-inner">
+    <!-- Animated background -->
+    <div class="vs-bg">
+      <div class="vs-orb vs-orb-1" id="vsOrb1"></div>
+      <div class="vs-orb vs-orb-2" id="vsOrb2"></div>
+      <div class="vs-orb vs-orb-3" id="vsOrb3"></div>
+      <canvas id="vsParticles"></canvas>
+    </div>
+
+    <div class="vs-container">
+      <!-- LEFT: Text Cards -->
+      <div class="vs-text">
+        <!-- Card 1: Discover -->
+        <div class="vs-card active" data-state="1">
+          <div class="vs-step red"><span class="step-num">1</span> Discover</div>
+          <h3 class="vs-title">We find every AI blind spot your business has</h3>
+          <p class="vs-desc">We scan ChatGPT, Gemini, Perplexity, Claude, Copilot, and Google AI Overview. We see exactly who AI recommends instead of you.</p>
+          <ul class="vs-list">
+            <li><span class="mark mark-red">&#10007;</span> Missing from 4 out of 5 AI platforms</li>
+            <li><span class="mark mark-red">&#10007;</span> No schema markup for AI crawlers</li>
+            <li><span class="mark mark-red">&#10007;</span> Competitor has 3x more AI-friendly reviews</li>
+            <li><span class="mark mark-red">&#10007;</span> Zero citations in AI knowledge bases</li>
+          </ul>
+          <div class="vs-dots">
+            <div class="vs-dot active red"></div>
+            <div class="vs-dot"></div>
+            <div class="vs-dot"></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Optimize -->
+        <div class="vs-card" data-state="2">
+          <div class="vs-step purple"><span class="step-num">2</span> Optimize</div>
+          <h3 class="vs-title">We rewire your business for AI recommendation</h3>
+          <p class="vs-desc">Schema markup, AI-optimized content, citation building, and our Review Engine &mdash; the secret weapon that turns reviews into AI fuel.</p>
+          <ul class="vs-list">
+            <li><span class="mark mark-purple">&rarr;</span> Schema markup installed (LocalBusiness, FAQ)</li>
+            <li><span class="mark mark-purple">&rarr;</span> llms.txt deployed for AI crawlers</li>
+            <li><span class="mark mark-purple">&rarr;</span> Review Engine: AI-optimized templates</li>
+            <li><span class="mark mark-purple">&rarr;</span> GEO-optimized content published weekly</li>
+          </ul>
+          <div class="vs-dots">
+            <div class="vs-dot"></div>
+            <div class="vs-dot active purple"></div>
+            <div class="vs-dot"></div>
+          </div>
+        </div>
+
+        <!-- Card 3: Dominate -->
+        <div class="vs-card" data-state="3">
+          <div class="vs-step green"><span class="step-num">3</span> Dominate</div>
+          <h3 class="vs-title">AI recommends you by name. Customers call you.</h3>
+          <p class="vs-desc">When someone asks &ldquo;best dentist near me&rdquo; &mdash; AI says your name. Not a list. Not your competitor. You. That&rsquo;s what Override delivers.</p>
+          <ul class="vs-list">
+            <li><span class="mark mark-green">&#10003;</span> Recommended on 4+ AI platforms</li>
+            <li><span class="mark mark-green">&#10003;</span> New customers from AI referrals every week</li>
+            <li><span class="mark mark-green">&#10003;</span> $0 cost per AI-referred customer</li>
+            <li><span class="mark mark-green">&#10003;</span> Competitors are now chasing YOU</li>
+          </ul>
+          <div class="vs-dots">
+            <div class="vs-dot"></div>
+            <div class="vs-dot"></div>
+            <div class="vs-dot active green"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Animated Dashboard -->
+      <div class="vs-dashboard-wrap">
+        <div class="vs-dashboard" id="vsDashboard">
+          <!-- Header -->
+          <div class="vs-dash-header">
+            <div class="vs-dash-title" id="vsDashTitle">AI Visibility Scanner</div>
+            <div class="vs-dash-badge red" id="vsDashBadge">Score: 14</div>
+          </div>
+
+          <!-- Score Ring -->
+          <div class="vs-score">
+            <div class="vs-ring pulse red" id="vsRing">
+              <svg viewBox="0 0 100 100">
+                <circle class="vs-ring-bg" cx="50" cy="50" r="42"/>
+                <circle class="vs-ring-glow" id="vsRingGlow" cx="50" cy="50" r="42" stroke="#EF4444"
+                  stroke-dasharray="264" stroke-dashoffset="227"/>
+                <circle class="vs-ring-fill" id="vsRingFill" cx="50" cy="50" r="42" stroke="#EF4444"
+                  stroke-dasharray="264" stroke-dashoffset="227"/>
+              </svg>
+              <div class="vs-ring-center">
+                <div class="vs-ring-num" id="vsRingNum" style="color:#EF4444">14</div>
+                <div class="vs-ring-label">/100</div>
+              </div>
+            </div>
+            <div class="vs-score-meta">
+              <div class="vs-score-title" id="vsScoreTitle">AI Visibility Score</div>
+              <div class="vs-score-sub" id="vsScoreSub">Critical &mdash; invisible to AI</div>
+            </div>
+          </div>
+
+          <!-- Status Items -->
+          <div class="vs-statuses" id="vsStatuses">
+            <div class="vs-status">
+              <span class="vs-status-name"><span class="vs-status-icon">C</span> ChatGPT</span>
+              <span class="vs-status-badge badge-red" data-s1="Not found" data-s2="Mentioned" data-s3="Recommended">Not found</span>
+            </div>
+            <div class="vs-status">
+              <span class="vs-status-name"><span class="vs-status-icon">P</span> Perplexity</span>
+              <span class="vs-status-badge badge-red" data-s1="Not found" data-s2="Cited" data-s3="Recommended">Not found</span>
+            </div>
+            <div class="vs-status">
+              <span class="vs-status-name"><span class="vs-status-icon">G</span> Gemini</span>
+              <span class="vs-status-badge badge-red" data-s1="Not found" data-s2="Processing" data-s3="Cited">Not found</span>
+            </div>
+            <div class="vs-status">
+              <span class="vs-status-name"><span class="vs-status-icon">S</span> Schema</span>
+              <span class="vs-status-badge badge-red" data-s1="Missing" data-s2="Installed" data-s3="Active">Missing</span>
+            </div>
+            <div class="vs-status">
+              <span class="vs-status-name"><span class="vs-status-icon">L</span> llms.txt</span>
+              <span class="vs-status-badge badge-red" data-s1="Missing" data-s2="Live" data-s3="Indexed">Missing</span>
+            </div>
+          </div>
+
+          <!-- Animated Bar Chart -->
+          <div class="vs-bars" id="vsBars">
+            <div class="vs-bar" id="bar0"></div>
+            <div class="vs-bar" id="bar1"></div>
+            <div class="vs-bar" id="bar2"></div>
+            <div class="vs-bar" id="bar3"></div>
+            <div class="vs-bar" id="bar4"></div>
+            <div class="vs-bar" id="bar5"></div>
+            <div class="vs-bar" id="bar6"></div>
+            <div class="vs-bar" id="bar7"></div>
+            <div class="vs-bar" id="bar8"></div>
+            <div class="vs-bar" id="bar9"></div>
+            <div class="vs-bar" id="bar10"></div>
+            <div class="vs-bar" id="bar11"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Spacer after -->
+<div class="spacer">&#8593; Scroll back up to replay &#8593;</div>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ═══════════════════════════════════════
+   PARTICLES — subtle floating dots
+   ═══════════════════════════════════════ */
+(function(){
+  var canvas = document.getElementById('vsParticles');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var particleColor = {r:239,g:68,b:68}; // starts red
+
+  function resize(){
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Create particles
+  for(var i=0;i<40;i++){
+    particles.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height,
+      vx: (Math.random()-.5)*.3,
+      vy: (Math.random()-.5)*.3,
+      r: Math.random()*2+1,
+      o: Math.random()*.3+.05
+    });
+  }
+
+  function drawParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(var i=0;i<particles.length;i++){
+      var p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if(p.x<0)p.x=canvas.width;
+      if(p.x>canvas.width)p.x=0;
+      if(p.y<0)p.y=canvas.height;
+      if(p.y>canvas.height)p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba('+particleColor.r+','+particleColor.g+','+particleColor.b+','+p.o+')';
+      ctx.fill();
+    }
+
+    // Draw connections
+    for(var i=0;i<particles.length;i++){
+      for(var j=i+1;j<particles.length;j++){
+        var dx=particles[i].x-particles[j].x;
+        var dy=particles[i].y-particles[j].y;
+        var dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<120){
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle='rgba('+particleColor.r+','+particleColor.g+','+particleColor.b+','+(0.04*(1-dist/120))+')';
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  // Expose color setter
+  window.setParticleColor = function(r,g,b){
+    particleColor = {r:r,g:g,b:b};
+  };
+})();
+
+/* ═══════════════════════════════════════
+   CONTINUOUS BAR ANIMATION
+   ═══════════════════════════════════════ */
+var barHeights = {
+  1: [8,12,10,6,14,8,10,12,6,8,10,14],
+  2: [18,24,30,22,36,28,32,38,24,30,34,40],
+  3: [32,40,38,44,48,42,50,46,52,48,54,56]
+};
+var barColor = '#EF4444';
+var currentBarState = 1;
+var barAnimPhase = 0;
+
+function animateBars(){
+  barAnimPhase += 0.02;
+  var heights = barHeights[currentBarState];
+  for(var i=0;i<12;i++){
+    var bar = document.getElementById('bar'+i);
+    if(!bar) continue;
+    // Add subtle breathing animation
+    var breath = Math.sin(barAnimPhase + i*0.5) * 3;
+    var h = Math.max(4, heights[i] + breath);
+    bar.style.height = h + 'px';
+    bar.style.background = barColor;
+  }
+  requestAnimationFrame(animateBars);
+}
+animateBars();
+
+/* ═══════════════════════════════════════
+   STATE DATA
+   ═══════════════════════════════════════ */
+var states = {
+  1: {
+    score: 14, color: '#EF4444', colorClass: 'red',
+    colorRGB: [239,68,68],
+    dashTitle: 'AI Visibility Scanner',
+    dashBadge: 'Score: 14',
+    scoreTitle: 'AI Visibility Score',
+    scoreSub: 'Critical \u2014 invisible to AI'
+  },
+  2: {
+    score: 52, color: '#4F39F6', colorClass: 'purple',
+    colorRGB: [79,57,246],
+    dashTitle: 'Optimization in Progress',
+    dashBadge: 'Score: 52',
+    scoreTitle: 'Score Improving \u2014 Week 4',
+    scoreSub: 'Gaining visibility across AI platforms'
+  },
+  3: {
+    score: 87, color: '#10B981', colorClass: 'green',
+    colorRGB: [16,185,129],
+    dashTitle: 'AI Visibility: Dominant',
+    dashBadge: 'Score: 87',
+    scoreTitle: 'AI Visibility Score \u2014 Month 3',
+    scoreSub: 'AI recommends you by name'
+  }
+};
+
+var currentState = 1;
+var circumference = 2 * Math.PI * 42;
+var scoreAnimId = null;
+
+/* ═══════════════════════════════════════
+   EASING + SCORE ANIMATION
+   ═══════════════════════════════════════ */
+function easeOutQuint(t){return 1-Math.pow(1-t,5)}
+
+function animateScore(from, to, color){
+  if(scoreAnimId) cancelAnimationFrame(scoreAnimId);
+  var start = performance.now();
+  var duration = 1500;
+  var numEl = document.getElementById('vsRingNum');
+  function tick(now){
+    var p = Math.min((now-start)/duration,1);
+    var val = Math.round(from+(to-from)*easeOutQuint(p));
+    numEl.textContent = val;
+    if(p<1) scoreAnimId = requestAnimationFrame(tick);
+  }
+  numEl.style.color = color;
+  scoreAnimId = requestAnimationFrame(tick);
+}
+
+/* ═══════════════════════════════════════
+   SWITCH STATE
+   ═══════════════════════════════════════ */
+function switchState(newState){
+  if(newState===currentState) return;
+  var s = states[newState];
+  var prevScore = states[currentState].score;
+
+  /* Text cards */
+  document.querySelectorAll('.vs-card').forEach(function(c){c.classList.remove('active')});
+  var active = document.querySelector('.vs-card[data-state="'+newState+'"]');
+  if(active) active.classList.add('active');
+
+  /* Background orbs */
+  document.querySelectorAll('.vs-orb').forEach(function(o){
+    o.classList.remove('s1','s2','s3');
+    o.classList.add('visible','s'+newState);
+  });
+
+  /* Particles color */
+  window.setParticleColor(s.colorRGB[0],s.colorRGB[1],s.colorRGB[2]);
+
+  /* Dashboard header */
+  document.getElementById('vsDashTitle').textContent = s.dashTitle;
+  var badge = document.getElementById('vsDashBadge');
+  badge.textContent = s.dashBadge;
+  badge.className = 'vs-dash-badge '+s.colorClass;
+
+  /* Score ring */
+  var ringFill = document.getElementById('vsRingFill');
+  var ringGlow = document.getElementById('vsRingGlow');
+  var offset = circumference*(1-s.score/100);
+  ringFill.style.strokeDashoffset = offset;
+  ringFill.setAttribute('stroke',s.color);
+  ringGlow.style.strokeDashoffset = offset;
+  ringGlow.setAttribute('stroke',s.color);
+
+  /* Ring pulse class */
+  var ring = document.getElementById('vsRing');
+  ring.className = 'vs-ring pulse '+s.colorClass;
+
+  animateScore(prevScore, s.score, s.color);
+
+  /* Score meta */
+  document.getElementById('vsScoreTitle').textContent = s.scoreTitle;
+  document.getElementById('vsScoreSub').textContent = s.scoreSub;
+
+  /* Status badges — staggered */
+  var badges = document.querySelectorAll('.vs-status-badge');
+  badges.forEach(function(b,i){
+    setTimeout(function(){
+      b.textContent = b.getAttribute('data-s'+newState);
+      b.className = 'vs-status-badge badge-'+s.colorClass;
+    }, i*100);
+  });
+
+  /* Bars */
+  currentBarState = newState;
+  barColor = s.color;
+
+  currentState = newState;
+}
+
+/* ═══════════════════════════════════════
+   SCROLL TRIGGER
+   ═══════════════════════════════════════ */
+ScrollTrigger.create({
+  trigger: '#valueStory',
+  start: 'top top',
+  end: 'bottom bottom',
+  pin: '.vs-inner',
+  onUpdate: function(self){
+    var p = self.progress;
+    if(p<0.33){ switchState(1); }
+    else if(p<0.66){ switchState(2); }
+    else { switchState(3); }
+  }
+});
+
+/* ═══════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════ */
+var ringFill = document.getElementById('vsRingFill');
+var ringGlow = document.getElementById('vsRingGlow');
+ringFill.style.strokeDasharray = circumference;
+ringFill.style.strokeDashoffset = circumference*(1-14/100);
+ringGlow.style.strokeDasharray = circumference;
+ringGlow.style.strokeDashoffset = circumference*(1-14/100);
+
+// Init orbs
+document.querySelectorAll('.vs-orb').forEach(function(o){
+  o.classList.add('visible','s1');
+});
+
+// Subtle orb drift animation
+(function(){
+  var t = 0;
+  function driftOrbs(){
+    t += 0.005;
+    var o1 = document.getElementById('vsOrb1');
+    var o2 = document.getElementById('vsOrb2');
+    var o3 = document.getElementById('vsOrb3');
+    if(o1) o1.style.transform = 'translate('+Math.sin(t)*30+'px,'+Math.cos(t*0.7)*20+'px)';
+    if(o2) o2.style.transform = 'translate('+Math.cos(t*0.8)*25+'px,'+Math.sin(t*0.6)*15+'px)';
+    if(o3) o3.style.transform = 'translate('+Math.sin(t*1.2)*20+'px,'+Math.cos(t)*25+'px)';
+    requestAnimationFrame(driftOrbs);
+  }
+  driftOrbs();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Before/After Cases — Carousel Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#050505;color:#fff;overflow-x:hidden}
+
+.cases-section{padding:100px 0 120px;position:relative;overflow:hidden}
+
+/* Ambient glow */
+.cases-glow{position:absolute;width:500px;height:500px;border-radius:50%;filter:blur(150px);opacity:.15;pointer-events:none}
+.cases-glow-1{top:-15%;left:5%;background:radial-gradient(circle,#4F39F6,transparent 70%)}
+.cases-glow-2{bottom:-10%;right:0;background:radial-gradient(circle,#10B981,transparent 70%)}
+
+.cases-w{max-width:1200px;margin:0 auto;padding:0 40px;position:relative;z-index:2}
+
+/* Header */
+.cases-tag{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#A78BFA;display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:100px;background:rgba(79,57,246,.08);border:1px solid rgba(79,57,246,.15);backdrop-filter:blur(12px);margin-bottom:20px}
+.cases-headline{font-family:'Sora',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:12px}
+.cases-headline .hl{background:linear-gradient(135deg,#A78BFA,#34D399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cases-sub{font-size:16px;color:rgba(255,255,255,.45);line-height:1.6;max-width:540px}
+
+/* Top bar: header + nav */
+.cases-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.cases-nav{display:flex;gap:12px;flex-shrink:0}
+.cases-nav-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:rgba(255,255,255,.5);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .3s;backdrop-filter:blur(12px)}
+.cases-nav-btn:hover{border-color:rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.06)}
+
+/* Carousel track */
+.cases-track-wrap{overflow:hidden;margin:0 -20px;padding:0 20px}
+.cases-track{display:flex;gap:24px;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+
+/* Case Card */
+.case-card{flex:0 0 calc(50% - 12px);min-width:320px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:24px;padding:36px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.case-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+
+/* Card top glow */
+.case-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1) 50%,transparent)}
+
+/* Industry tag */
+.case-industry{display:inline-flex;align-items:center;gap:6px;font-family:'Sora',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.4);margin-bottom:24px}
+.case-industry-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ind-dental{background:rgba(79,57,246,.12);color:#A78BFA}
+.ind-restaurant{background:rgba(251,146,60,.12);color:#FB923C}
+.ind-legal{background:rgba(56,189,248,.12);color:#38BDF8}
+.ind-beauty{background:rgba(244,114,182,.12);color:#F472B6}
+
+/* Score comparison */
+.case-scores{display:flex;align-items:center;gap:20px;margin-bottom:28px}
+
+.case-score-block{text-align:center}
+.case-score-ring{width:90px;height:90px;position:relative;margin:0 auto 8px}
+.case-score-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.case-ring-bg{fill:none;stroke:rgba(255,255,255,.06);stroke-width:6}
+.case-ring-fill{fill:none;stroke-width:6;stroke-linecap:round}
+.case-ring-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.case-score-num{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.case-score-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.3)}
+
+/* Arrow between */
+.case-arrow{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.case-arrow-line{width:48px;height:2px;border-radius:1px;position:relative;overflow:hidden}
+.case-arrow-line::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#EF4444,#10B981);animation:arrowFlow 2s ease-in-out infinite}
+@keyframes arrowFlow{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.case-arrow-text{font-family:'Sora',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.25)}
+
+/* Mini growth chart */
+.case-chart{height:48px;margin-bottom:24px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);padding:8px 12px;overflow:hidden}
+.case-chart svg{width:100%;height:100%}
+.case-chart-line{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.case-chart-area{opacity:.1}
+.case-chart-dot{filter:drop-shadow(0 0 4px currentColor)}
+
+/* Metrics row */
+.case-metrics{display:flex;gap:16px;margin-bottom:24px}
+.case-metric{flex:1;text-align:center;padding:12px 8px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04)}
+.case-metric-val{font-family:'Sora',sans-serif;font-size:16px;font-weight:800;color:#34D399;margin-bottom:2px}
+.case-metric-label{font-size:10px;color:rgba(255,255,255,.3);line-height:1.3}
+
+/* Quote */
+.case-quote{font-size:14px;font-style:italic;color:rgba(255,255,255,.55);line-height:1.6;padding-left:16px;border-left:2px solid rgba(255,255,255,.08);margin-bottom:16px}
+
+/* Business name */
+.case-business{font-family:'Sora',sans-serif;font-size:12px;font-weight:600;color:rgba(255,255,255,.3)}
+
+/* Dots */
+.cases-dots{display:flex;justify-content:center;gap:8px;margin-top:40px}
+.cases-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.1);cursor:pointer;transition:all .4s}
+.cases-dot.active{width:28px;border-radius:4px;background:linear-gradient(90deg,#4F39F6,#10B981)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .cases-top{flex-direction:column;align-items:flex-start;gap:24px}
+  .case-card{flex:0 0 85%;min-width:0}
+}
+</style>
+</head>
+<body>
+
+<section class="cases-section">
+  <div class="cases-glow cases-glow-1"></div>
+  <div class="cases-glow cases-glow-2"></div>
+
+  <div class="cases-w">
+    <div class="cases-top">
+      <div>
+        <div class="cases-tag">Real Results</div>
+        <h2 class="cases-headline">Real businesses.<br><span class="hl">Real AI visibility.</span></h2>
+        <p class="cases-sub">These businesses were invisible to AI. Now ChatGPT, Gemini, and Perplexity recommend them by name.</p>
+      </div>
+      <div class="cases-nav">
+        <button class="cases-nav-btn" id="prevBtn" onclick="moveCarousel(-1)">&larr;</button>
+        <button class="cases-nav-btn" id="nextBtn" onclick="moveCarousel(1)">&rarr;</button>
+      </div>
+    </div>
+
+    <div class="cases-track-wrap">
+      <div class="cases-track" id="casesTrack">
+
+        <!-- CASE 1: Dental -->
+        <div class="case-card">
+          <div class="case-industry"><span class="case-industry-icon ind-dental">&#9773;</span> Dental Clinic — Chicago, IL</div>
+          <div class="case-scores">
+            <div class="case-score-block">
+              <div class="case-score-ring">
+                <svg viewBox="0 0 100 100">
+                  <circle class="case-ring-bg" cx="50" cy="50" r="42"/>
+                  <circle class="case-ring-fill" cx="50" cy="50" r="42" stroke="#EF4444"
+                    stroke-dasharray="264" stroke-dashoffset="228"/>
+                </svg>
+                <div class="case-ring-center"><span class="case-score-num" style="color:#EF4444">14</span></div>
+              </div>
+              <div class="case-score-label">Before</div>
+            </div>
+            <div class="case-arrow">
+              <div class="case-arrow-line"></div>
+              <div class="case-arrow-text">90 days</div>
+            </div>
+            <div class="case-score-block">
+              <div class="case-score-ring">
+                <svg viewBox="0 0 100 100">
+                  <circle class="case-ring-bg" cx="50" cy="50" r="42"/>
+                  <circle class="case-ring-fill" cx="50" cy="50" r="42" stroke="#10B981"
+                    stroke-dasharray="264" stroke-dashoffset="29"/>
+                </svg>
+                <div class="case-ring-center"><span class="case-score-num" style="color:#10B981">89</span></div>
+              </div>
+              <div class="case-score-label">After</div>
+            </div>
+          </div>
+          <div class="case-chart">
+            <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+              <defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="transparent"/></linearGradient></defs>
+              <polygon class="case-chart-area" fill="url(#cg1)" points="0,36 30,34 60,32 90,28 120,22 150,18 180,14 210,10 240,8 270,6 300,4 300,40 0,40"/>
+              <polyline class="case-chart-line" stroke="#10B981" points="0,36 30,34 60,32 90,28 120,22 150,18 180,14 210,10 240,8 270,6 300,4"/>
+              <circle class="case-chart-dot" r="3" fill="#10B981" cx="300" cy="4"/>
+            </svg>
+          </div>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="case-metric-val">+540%</div><div class="case-metric-label">AI mentions</div></div>
+            <div class="case-metric"><div class="case-metric-val">5/7</div><div class="case-metric-label">platforms</div></div>
+            <div class="case-metric"><div class="case-metric-val">47</div><div class="case-metric-label">new patients/mo</div></div>
+          </div>
+          <div class="case-quote">&ldquo;ChatGPT now tells people we're the best implant dentist in Chicago. We didn't pay a cent for that.&rdquo;</div>
+          <div class="case-business">Dr. Michael Torres &middot; Torres Dental Group</div>
+        </div>
+
+        <!-- CASE 2: Restaurant -->
+        <div class="case-card">
+          <div class="case-industry"><span class="case-industry-icon ind-restaurant">&#127860;</span> Restaurant — Austin, TX</div>
+          <div class="case-scores">
+            <div class="case-score-block">
+              <div class="case-score-ring">
+                <svg viewBox="0 0 100 100">
+                  <circle class="case-ring-bg" cx="50" cy="50" r="42"/>
+                  <circle class="case-ring-fill" cx="50" cy="50" r="42" stroke="#EF4444"
+                    stroke-dasharray="264" stroke-dashoffset="243"/>
+                </svg>
+                <div class="case-ring-center"><span class="case-score-num" style="color:#EF4444">8</span></div>
+              </div>
+              <div class="case-score-label">Before</div>
+            </div>
+            <div class="case-arrow">
+              <div class="case-arrow-line"></div>
+              <div class="case-arrow-text">60 days</div>
+            </div>
+            <div class="case-score-block">
+              <div class="case-score-ring">
+                <svg viewBox="0 0 100 100">
+                  <circle class="case-ring-bg" cx="50" cy="50" r="42"/>
+                  <circle class="case-ring-fill" cx="50" cy="50" r="42" stroke="#10B981"
+                    stroke-dasharray="264" stroke-dashoffset="42"/>
+                </svg>
+                <div class="case-ring-center"><span class="case-score-num" style="color:#10B981">84</span></div>
+              </div>
+              <div class="case-score-label">After</div>
+            </div>
+          </div>
+          <div class="case-chart">
+            <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+              <defs><linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB923C"/><stop offset="100%" stop-color="transparent"/></linearGradient></defs>
+              <polygon class="case-chart-area" fill="url(#cg2)" points="0,38 50,35 100,28 150,20 200,12 250,8 300,5 300,40 0,40"/>
+              <polyline class="case-chart-line" stroke="#FB923C" points="0,38 50,35 100,28 150,20 200,12 250,8 300,5"/>
+              <circle class="case-chart-dot" r="3" fill="#FB923C" cx="300" cy="5"/>
+            </svg>
+          </div>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="case-metric-val">+380%</div><div class="case-metric-label">AI mentions</div></div>
+            <div class="case-metric"><div class="case-metric-val">4/7</div><div class="case-metric-label">platforms</div></div>
+            <div class="case-metric"><div class="case-metric-val">$0</div><div class="case-metric-label">ad spend</div></div>
+          </div>
+          <div class="case-quote">&ldquo;Perplexity calls us 'the best taco spot in Austin.' Every weekend is packed now.&rdquo;</div>
+          <div class="case-business">Maria Santos &middot; La Casita Taqueria</div>
+        </div>
+
+        <!-- CASE 3: Legal -->
+        <div class="case-card">
+          <div class="case-industry"><span class="case-industry-icon ind-legal">&#9878;</span> Law Firm — Miami, FL</div>
+          <div class="case-scores">
+            <div class="case-score-block">
+              <div class="case-score-ring">
+                <svg viewBox="0 0 100 100">
+                  <circle class="case-ring-bg" cx="50" cy="50" r="42"/>
+                  <circle class="case-ring-fill" cx="50" cy="50" r="42" stroke="#EF4444"
+                    stroke-dasharray="264" stroke-dashoffset="217"/>
+                </svg>
+                <div class="case-ring-center"><span class="case-score-num" style="color:#EF4444">18</span></div>
+              </div>
+              <div class="case-score-label">Before</div>
+            </div>
+            <div class="case-arrow">
+              <div class="case-arrow-line"></div>
+              <div class="case-arrow-text">75 days</div>
+            </div>
+            <div class="case-score-block">
+              <div class="case-score-ring">
+                <svg viewBox="0 0 100 100">
+                  <circle class="case-ring-bg" cx="50" cy="50" r="42"/>
+                  <circle class="case-ring-fill" cx="50" cy="50" r="42" stroke="#10B981"
+                    stroke-dasharray="264" stroke-dashoffset="21"/>
+                </svg>
+                <div class="case-ring-center"><span class="case-score-num" style="color:#10B981">92</span></div>
+              </div>
+              <div class="case-score-label">After</div>
+            </div>
+          </div>
+          <div class="case-chart">
+            <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+              <defs><linearGradient id="cg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="transparent"/></linearGradient></defs>
+              <polygon class="case-chart-area" fill="url(#cg3)" points="0,35 40,30 80,24 120,18 160,14 200,10 240,7 280,5 300,3 300,40 0,40"/>
+              <polyline class="case-chart-line" stroke="#38BDF8" points="0,35 40,30 80,24 120,18 160,14 200,10 240,7 280,5 300,3"/>
+              <circle class="case-chart-dot" r="3" fill="#38BDF8" cx="300" cy="3"/>
+            </svg>
+          </div>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="case-metric-val">+620%</div><div class="case-metric-label">AI mentions</div></div>
+            <div class="case-metric"><div class="case-metric-val">6/7</div><div class="case-metric-label">platforms</div></div>
+            <div class="case-metric"><div class="case-metric-val">23</div><div class="case-metric-label">new clients/mo</div></div>
+          </div>
+          <div class="case-quote">&ldquo;Gemini recommended us for 'best personal injury lawyer Miami.' That one client paid for a year of Override.&rdquo;</div>
+          <div class="case-business">David Chen &middot; Chen &amp; Associates</div>
+        </div>
+
+        <!-- CASE 4: Beauty -->
+        <div class="case-card">
+          <div class="case-industry"><span class="case-industry-icon ind-beauty">&#10022;</span> Beauty Salon — Brooklyn, NY</div>
+          <div class="case-scores">
+            <div class="case-score-block">
+              <div class="case-score-ring">
+                <svg viewBox="0 0 100 100">
+                  <circle class="case-ring-bg" cx="50" cy="50" r="42"/>
+                  <circle class="case-ring-fill" cx="50" cy="50" r="42" stroke="#EF4444"
+                    stroke-dasharray="264" stroke-dashoffset="235"/>
+                </svg>
+                <div class="case-ring-center"><span class="case-score-num" style="color:#EF4444">11</span></div>
+              </div>
+              <div class="case-score-label">Before</div>
+            </div>
+            <div class="case-arrow">
+              <div class="case-arrow-line"></div>
+              <div class="case-arrow-text">45 days</div>
+            </div>
+            <div class="case-score-block">
+              <div class="case-score-ring">
+                <svg viewBox="0 0 100 100">
+                  <circle class="case-ring-bg" cx="50" cy="50" r="42"/>
+                  <circle class="case-ring-fill" cx="50" cy="50" r="42" stroke="#10B981"
+                    stroke-dasharray="264" stroke-dashoffset="55"/>
+                </svg>
+                <div class="case-ring-center"><span class="case-score-num" style="color:#10B981">79</span></div>
+              </div>
+              <div class="case-score-label">After</div>
+            </div>
+          </div>
+          <div class="case-chart">
+            <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+              <defs><linearGradient id="cg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F472B6"/><stop offset="100%" stop-color="transparent"/></linearGradient></defs>
+              <polygon class="case-chart-area" fill="url(#cg4)" points="0,37 60,32 120,24 180,16 240,10 300,6 300,40 0,40"/>
+              <polyline class="case-chart-line" stroke="#F472B6" points="0,37 60,32 120,24 180,16 240,10 300,6"/>
+              <circle class="case-chart-dot" r="3" fill="#F472B6" cx="300" cy="6"/>
+            </svg>
+          </div>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="case-metric-val">+410%</div><div class="case-metric-label">AI mentions</div></div>
+            <div class="case-metric"><div class="case-metric-val">5/7</div><div class="case-metric-label">platforms</div></div>
+            <div class="case-metric"><div class="case-metric-val">62</div><div class="case-metric-label">bookings/mo</div></div>
+          </div>
+          <div class="case-quote">&ldquo;Claude and ChatGPT both list us as top-3 for balayage in Brooklyn. Our books are full.&rdquo;</div>
+          <div class="case-business">Jasmine Lee &middot; Glow Studio BK</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="cases-dots" id="casesDots">
+      <div class="cases-dot active" onclick="goToSlide(0)"></div>
+      <div class="cases-dot" onclick="goToSlide(1)"></div>
+      <div class="cases-dot" onclick="goToSlide(2)"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+var track = document.getElementById('casesTrack');
+var currentSlide = 0;
+var totalSlides = 3; // 4 cards, 2 visible = 3 positions
+var autoTimer;
+
+function updateTrack(){
+  var cardWidth = track.children[0].offsetWidth + 24; // card + gap
+  track.style.transform = 'translateX(-' + (currentSlide * cardWidth) + 'px)';
+  // Update dots
+  document.querySelectorAll('.cases-dot').forEach(function(d,i){
+    d.classList.toggle('active', i === currentSlide);
+  });
+}
+
+function moveCarousel(dir){
+  currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+  updateTrack();
+  resetAuto();
+}
+
+function goToSlide(n){
+  currentSlide = n;
+  updateTrack();
+  resetAuto();
+}
+
+function resetAuto(){
+  clearInterval(autoTimer);
+  autoTimer = setInterval(function(){ moveCarousel(1); }, 5000);
+}
+
+// Init autoplay
+resetAuto();
+
+// Animate score rings on scroll
+var animated = false;
+function animateRings(){
+  if(animated) return;
+  var rings = document.querySelectorAll('.case-ring-fill');
+  var section = document.querySelector('.cases-section');
+  var rect = section.getBoundingClientRect();
+  if(rect.top < window.innerHeight * 0.7){
+    animated = true;
+    rings.forEach(function(ring){
+      var finalOffset = ring.getAttribute('stroke-dashoffset');
+      ring.style.strokeDashoffset = '264'; // start empty
+      ring.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(.22,1,.36,1)';
+      setTimeout(function(){
+        ring.style.strokeDashoffset = finalOffset;
+      }, 100);
+    });
+  }
+}
+window.addEventListener('scroll', animateRings);
+animateRings(); // check on load
+</script>
+</body>
+</html>
